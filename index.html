@@ -74,14 +74,7 @@
       padding: 4.25rem 1.5rem 4.5rem;
     }
 
-    h1, h2, p { margin: 0; }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
+    h2, p { margin: 0; }
 
     h2 {
       margin-bottom: 0.6rem;
@@ -91,14 +84,13 @@
       line-height: 1.2;
     }
 
-    .sub { margin-top: 0.45rem; }
-
     a {
       color: var(--accent);
       text-underline-offset: 0.15em;
     }
 
     section { margin-top: 3rem; }
+    section:first-child { margin-top: 0; }
 
     .kicker { margin-top: 1.15rem; }
 
@@ -148,8 +140,6 @@
 
     .next { margin-top: 1.15rem; }
 
-    .links p + p { margin-top: 0.35rem; }
-
     @media (max-width: 520px) {
       .wrap { padding: 2.75rem 1.25rem 3rem; }
       section { margin-top: 2.5rem; }
@@ -166,11 +156,6 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
-    <header>
-      <h1>Natan Mucelli</h1>
-      <p class="sub">Solo founder. Modena, Italy.</p>
-    </header>
-
     <main id="content">
       <section id="atom">
         <h2>Atom</h2>
@@ -216,10 +201,7 @@
 
       <section id="contact">
         <h2>Contact</h2>
-        <div class="links">
-          <p><a href="mailto:natanmuc07@gmail.com">natanmuc07@gmail.com</a></p>
-          <p><a href="https://github.com/usernotfinded">github.com/usernotfinded</a></p>
-        </div>
+        <p><a href="mailto:natanmuc07@gmail.com">natanmuc07@gmail.com</a></p>
       </section>
     </main>
   </div>
