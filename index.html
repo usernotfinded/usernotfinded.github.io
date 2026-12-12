@@ -92,7 +92,11 @@
     section { margin-top: 3rem; }
     section:first-child { margin-top: 0; }
 
-    .kicker { margin-top: 1.15rem; }
+    .note {
+      margin-top: 0.65rem;
+      font-size: 0.8125rem;
+      font-style: italic;
+    }
 
     .chart {
       list-style: none;
@@ -155,8 +159,7 @@
     <main id="content">
       <section id="atom">
         <h2>Atom</h2>
-        <p>A language model whose weights are computed directly instead of trained by gradient descent. Runs on a 16 GB MacBook Air.</p>
-        <p class="kicker">WikiText-103 test, first 8 articles (156,002 bytes). Bits per byte.</p>
+        <p>A language model whose weights are computed directly instead of trained by gradient descent. Bits per byte, WikiText-103 test, first 8 articles (156,002 bytes).</p>
         <ul class="chart">
           <li>
             <span class="name">Atom</span>
@@ -174,6 +177,7 @@
             <span class="val">1.23</span>
           </li>
         </ul>
+        <p class="note">lower is better</p>
       </section>
 
       <section id="vypr">
