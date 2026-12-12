@@ -98,6 +98,19 @@
       font-style: italic;
     }
 
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1.25rem;
+    }
+
+    .updated {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     .chart {
       list-style: none;
       padding: 0;
@@ -199,9 +212,37 @@
 
       <section id="contact">
         <h2>Contact</h2>
-        <p><a href="mailto:natanmuc07@gmail.com">natanmuc07@gmail.com</a></p>
+        <p class="contact">
+          <a href="mailto:natanmuc07@gmail.com">natanmuc07@gmail.com</a>
+          <span class="updated" id="updated"></span>
+        </p>
       </section>
     </main>
   </div>
+  <script>
+    (function () {
+      var slot = document.getElementById("updated");
+      if (!slot) return;
+      fetch("https://api.github.com/repos/usernotfinded/usernotfinded.github.io/commits?path=index.html&per_page=1", {
+        headers: { Accept: "application/vnd.github+json" }
+      }).then(function (response) {
+        if (!response.ok) throw new Error("status");
+        return response.json();
+      }).then(function (commits) {
+        var iso = commits && commits[0] && commits[0].commit && commits[0].commit.committer && commits[0].commit.committer.date;
+        if (!iso) throw new Error("empty");
+        show(iso);
+      }).catch(function () {
+        if (document.lastModified) show(document.lastModified);
+      });
+      function show(value) {
+        var date = new Date(value);
+        if (isNaN(date.getTime())) return;
+        var day = date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        var time = date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        slot.textContent = "Updated " + day + ", " + time;
+      }
+    })();
+  </script>
 </body>
 </html>
