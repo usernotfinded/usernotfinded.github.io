@@ -626,8 +626,8 @@
       <section class="reading" id="results" aria-labelledby="test-title">
         <div class="measure">
           <h2 id="test-title">Tokenizer tests</h2>
-          <p>I tested VYPR against a tokenizer called o200k_base. Both versions of VYPR rebuilt all 37,417 documents exactly.</p>
-          <figure class="comparison" aria-label="Tokenizer comparison of VYPR Small, VYPR Large and o200k_base">
+          <p>I tested VYPR with 100,000 and 200,000 vocabulary entries on the same 37,417 documents. Both versions reproduced the text byte for byte. The 200k version used 104,392 fewer tokens (7.82%).</p>
+          <figure class="comparison" aria-label="Development benchmark of VYPR 100k and VYPR 200k against the fixed reference o200k_base via fastokens">
             <div class="compare-controls" hidden>
               <div class="modes" role="group" aria-label="What to compare">
                 <button type="button" aria-pressed="true" aria-controls="comparison-chart" value="pieces">Pieces</button>
@@ -641,91 +641,92 @@
               </label>
               <span hidden>All documents</span>
             </div>
-            <ul id="comparison-chart" class="columns" aria-label="Approximate pieces for every 100 used by o200k_base">
+            <ul id="comparison-chart" class="columns" aria-label="Approximate pieces for every 100 used by o200k_base via fastokens">
               <li class="reference">
                 <span>o200k_base</span>
                 <span class="column" style="--level: 1"><strong>100</strong><small hidden>MB/s</small></span>
               </li>
               <li>
-                <span>VYPR Small</span>
-                <span class="column" style="--level: .814"><strong>81</strong><small hidden>MB/s</small></span>
+                <span>VYPR 100k</span>
+                <span class="column" style="--level: 0.8166347028835899"><strong>82</strong><small hidden>MB/s</small></span>
               </li>
               <li>
-                <span>VYPR Large</span>
-                <span class="column" style="--level: .749"><strong>75</strong><small hidden>MB/s</small></span>
+                <span>VYPR 200k</span>
+                <span class="column" style="--level: 0.7527935694087027"><strong>75</strong><small hidden>MB/s</small></span>
               </li>
             </ul>
-            <figcaption aria-live="polite" aria-atomic="true">For every 100 pieces o200k_base used, VYPR Large needed about 75. That’s <mark>25.1% fewer</mark>.</figcaption>
+            <figcaption aria-live="polite" aria-atomic="true">For every 100 pieces o200k_base used, VYPR 200k needed about 75. That’s <mark>24.72% fewer</mark>.</figcaption>
           </figure>
+          <p>Seven languages, source code, JSON and Markdown. One Apple M4 CPU thread. Median first pass after warmup. Both versions were faster across the seven languages and overall. Other encoders were faster on code and JSON. Markdown was inconclusive. Independent evaluation and language-model quality tests are pending.</p>
         </div>
 
         <details class="more" id="data">
           <summary>VYPR test data and method</summary>
-          <p>In my development test on <time datetime="2026-12-15">15 December 2026</time>, I compared VYPR Small (100k) and VYPR Large (200k) with o200k_base via fastokens. The word examples illustrate the idea. The charts use measurements from the documents.</p>
-          <p>Piece counts vary by language. Speed shows the first pass over all documents, rounded to the nearest megabyte per second. I still need to test whether fewer pieces help AI give better answers.</p>
+          <p>I tested VYPR, an experimental Rust tokenizer, on <time datetime="2026-12-15">15 December 2026</time>. The charts use o200k_base via fastokens as a fixed reference. The word examples illustrate how text can split into pieces.</p>
+          <p>Fewer tokens mean shorter sequences. Higher MB/s means faster encoding. The speed chart shows the median first pass after warmup, rounded to the nearest MB/s.</p>
           <details>
             <summary>VYPR 100k and 200k</summary>
-            <p>VYPR comes in two sizes. The smaller version knows 100,000 different pieces and the larger one knows 200,000. Both can rebuild every document in this test exactly.</p>
-            <p>On the full sample, 100k split the text faster. The 200k version used 105,627 fewer tokens than 100k (7.94%).</p>
+            <p>100k and 200k mean 100,000 and 200,000 vocabulary entries. Both versions can recreate every document in this test byte for byte.</p>
+            <p>On the main sample, VYPR 100k encoded text faster. VYPR 200k used 104,392 fewer tokens, a further 7.82% reduction.</p>
             <table class="wide compare" id="overall-results">
-              <caption>Same 37,417 documents across seven languages, source code, JSON and Markdown. Median first pass after warmup, one CPU thread on Apple M4. Fewer tokens and higher MB/s are better.</caption>
+              <caption>Main sample of 37,417 documents. First-pass encoding speed is the median after warmup on one Apple M4 CPU thread. The fixed reference is o200k_base via fastokens.</caption>
               <thead>
                 <tr>
                   <th scope="col">Tokenizer</th>
                   <th scope="col" class="num">Tokens</th>
                   <th scope="col" class="num">Fewer vs o200k_base</th>
-                  <th scope="col" class="num">Encode</th>
+                  <th scope="col" class="num">First pass</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="mine">
                   <th scope="row">VYPR 100k</th>
-                  <td class="num"><span class="figure">1,330,803</span></td>
-                  <td class="num"><span class="figure">18.6%</span></td>
-                  <td class="num"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
+                  <td class="num"><span class="figure">1,335,348</span></td>
+                  <td class="num"><span class="figure">18.34%</span></td>
+                  <td class="num"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
                 </tr>
                 <tr class="mine">
                   <th scope="row">VYPR 200k</th>
-                  <td class="num"><span class="figure">1,225,176</span></td>
-                  <td class="num"><span class="figure">25.1%</span></td>
-                  <td class="num"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
+                  <td class="num"><span class="figure">1,230,956</span></td>
+                  <td class="num"><span class="figure">24.72%</span></td>
+                  <td class="num"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
                 </tr>
                 <tr>
                   <th scope="row">o200k_base via fastokens</th>
                   <td class="num"><span class="figure">1,635,184</span></td>
                   <td class="num"><span class="word">Reference</span></td>
-                  <td class="num"><span class="figure">165.95<wbr>&nbsp;MB/s</span></td>
+                  <td class="num"><span class="figure">162.93<wbr>&nbsp;MB/s</span></td>
                 </tr>
               </tbody>
             </table>
             <table class="narrow compare" role="table">
-              <caption>Same 37,417 documents across seven languages, source code, JSON and Markdown. Median first pass after warmup, one CPU thread on Apple M4. Fewer tokens and higher MB/s are better.</caption>
+              <caption>Main sample of 37,417 documents. First-pass encoding speed is the median after warmup on one Apple M4 CPU thread. The fixed reference is o200k_base via fastokens.</caption>
               <tbody role="rowgroup">
                 <tr class="lead mine" role="row">
                   <th scope="row" role="rowheader"><span class="who">VYPR 100k</span><span class="metric">Tokens</span></th>
-                  <td class="num" role="cell"><span class="figure">1,330,803</span></td>
+                  <td class="num" role="cell"><span class="figure">1,335,348</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Fewer vs o200k_base</span></th>
-                  <td class="num" role="cell"><span class="figure">18.6%</span></td>
+                  <td class="num" role="cell"><span class="figure">18.34%</span></td>
                 </tr>
                 <tr class="follow" role="row">
-                  <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Encode</span></th>
-                  <td class="num" role="cell"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
+                  <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">First pass</span></th>
+                  <td class="num" role="cell"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
                 <tr class="lead mine" role="row">
                   <th scope="row" role="rowheader"><span class="who">VYPR 200k</span><span class="metric">Tokens</span></th>
-                  <td class="num" role="cell"><span class="figure">1,225,176</span></td>
+                  <td class="num" role="cell"><span class="figure">1,230,956</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Fewer vs o200k_base</span></th>
-                  <td class="num" role="cell"><span class="figure">25.1%</span></td>
+                  <td class="num" role="cell"><span class="figure">24.72%</span></td>
                 </tr>
                 <tr class="follow" role="row">
-                  <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Encode</span></th>
-                  <td class="num" role="cell"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
+                  <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">First pass</span></th>
+                  <td class="num" role="cell"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -738,19 +739,19 @@
                   <td class="num" role="cell"><span class="word">Reference</span></td>
                 </tr>
                 <tr class="follow" role="row">
-                  <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Encode</span></th>
-                  <td class="num" role="cell"><span class="figure">165.95<wbr>&nbsp;MB/s</span></td>
+                  <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">First pass</span></th>
+                  <td class="num" role="cell"><span class="figure">162.93<wbr>&nbsp;MB/s</span></td>
                 </tr>
               </tbody>
             </table>
-            <p>Percentages compare each version with o200k_base. Its speed here comes from fastokens 0.3.7. The Python tiktoken library can produce the same count at a different speed.</p>
+            <p>Both percentages use the exact token count for o200k_base as the reference. Its speed here was measured with fastokens 0.3.7.</p>
           </details>
           <details>
             <summary>Token counts by language and format</summary>
-            <p>On 611 Italian documents, the same text took 25,097 tokens with o200k_base, 20,849 with VYPR 100k and 18,850 with VYPR 200k.</p>
-            <p>At 100k, the reduction against o200k_base runs from 4.5% on German to 31.2% on JSON. At 200k, it runs from 13.3% on German to 35.5% on Japanese.</p>
+            <p>On 611 Italian documents, o200k_base used 25,097 tokens. VYPR used 20,906 with 100k entries and 18,921 with 200k.</p>
+            <p>At 100k, the reduction ranged from 3.78% for German to 31.16% for JSON. At 200k, it ranged from 12.35% for German to 35.30% for Japanese.</p>
             <table class="wide" id="piece-counts">
-              <caption>Transfer sample. The ten groups sum to All. The percentage is fewer tokens than o200k_base on the same text, rounded from the exact counts.</caption>
+              <caption>Main sample. All is the sum of ten groups. Each percentage shows how many fewer tokens VYPR used than o200k_base on the same text.</caption>
               <thead>
                 <tr>
                   <th scope="col">Group</th>
@@ -763,89 +764,93 @@
               <tbody>
                 <tr>
                   <th scope="row">Italian</th>
-                  <td class="num"><span class="figure">611</span></td>
+                  <td class="num"><span class="figure">611</span><span class="delta">104,594 bytes</span></td>
                   <td class="num"><span class="figure">25,097</span></td>
-                  <td class="num"><span class="figure">20,849</span><span class="delta">16.9% fewer</span></td>
-                  <td class="num"><span class="figure">18,850</span><span class="delta">24.9% fewer</span></td>
+                  <td class="num"><span class="figure">20,906</span><span class="delta">16.70% fewer</span></td>
+                  <td class="num"><span class="figure">18,921</span><span class="delta">24.61% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">English</th>
-                  <td class="num"><span class="figure">9,506</span></td>
+                  <td class="num"><span class="figure">9,506</span><span class="delta">782,216 bytes</span></td>
                   <td class="num"><span class="figure">174,294</span></td>
-                  <td class="num"><span class="figure">163,204</span><span class="delta">6.4% fewer</span></td>
-                  <td class="num"><span class="figure">149,394</span><span class="delta">14.3% fewer</span></td>
+                  <td class="num"><span class="figure">163,683</span><span class="delta">6.09% fewer</span></td>
+                  <td class="num"><span class="figure">150,096</span><span class="delta">13.88% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Chinese</th>
-                  <td class="num"><span class="figure">3,997</span></td>
+                  <td class="num"><span class="figure">3,997</span><span class="delta">442,125 bytes</span></td>
                   <td class="num"><span class="figure">146,999</span></td>
-                  <td class="num"><span class="figure">111,618</span><span class="delta">24.1% fewer</span></td>
-                  <td class="num"><span class="figure">104,281</span><span class="delta">29.1% fewer</span></td>
+                  <td class="num"><span class="figure">111,672</span><span class="delta">24.03% fewer</span></td>
+                  <td class="num"><span class="figure">104,378</span><span class="delta">28.99% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Japanese</th>
-                  <td class="num"><span class="figure">7,028</span></td>
+                  <td class="num"><span class="figure">7,028</span><span class="delta">799,810 bytes</span></td>
                   <td class="num"><span class="figure">223,302</span></td>
-                  <td class="num"><span class="figure">155,484</span><span class="delta">30.4% fewer</span></td>
-                  <td class="num"><span class="figure">143,968</span><span class="delta">35.5% fewer</span></td>
+                  <td class="num"><span class="figure">155,833</span><span class="delta">30.21% fewer</span></td>
+                  <td class="num"><span class="figure">144,470</span><span class="delta">35.30% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Korean</th>
-                  <td class="num"><span class="figure">4,381</span></td>
+                  <td class="num"><span class="figure">4,381</span><span class="delta">491,669 bytes</span></td>
                   <td class="num"><span class="figure">131,726</span></td>
-                  <td class="num"><span class="figure">105,675</span><span class="delta">19.8% fewer</span></td>
-                  <td class="num"><span class="figure">97,793</span><span class="delta">25.8% fewer</span></td>
+                  <td class="num"><span class="figure">106,005</span><span class="delta">19.53% fewer</span></td>
+                  <td class="num"><span class="figure">98,225</span><span class="delta">25.43% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">German</th>
-                  <td class="num"><span class="figure">6,935</span></td>
+                  <td class="num"><span class="figure">6,935</span><span class="delta">799,899 bytes</span></td>
                   <td class="num"><span class="figure">190,752</span></td>
-                  <td class="num"><span class="figure">182,130</span><span class="delta">4.5% fewer</span></td>
-                  <td class="num"><span class="figure">165,471</span><span class="delta">13.3% fewer</span></td>
+                  <td class="num"><span class="figure">183,542</span><span class="delta">3.78% fewer</span></td>
+                  <td class="num"><span class="figure">167,194</span><span class="delta">12.35% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Spanish</th>
-                  <td class="num"><span class="figure">4,739</span></td>
+                  <td class="num"><span class="figure">4,739</span><span class="delta">799,727 bytes</span></td>
                   <td class="num"><span class="figure">181,151</span></td>
-                  <td class="num"><span class="figure">162,807</span><span class="delta">10.1% fewer</span></td>
-                  <td class="num"><span class="figure">147,571</span><span class="delta">18.5% fewer</span></td>
+                  <td class="num"><span class="figure">163,828</span><span class="delta">9.56% fewer</span></td>
+                  <td class="num"><span class="figure">148,910</span><span class="delta">17.80% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Code</th>
-                  <td class="num"><span class="figure">116</span></td>
+                  <td class="num"><span class="figure">116</span><span class="delta">757,293 bytes</span></td>
                   <td class="num"><span class="figure">157,911</span></td>
-                  <td class="num"><span class="figure">132,544</span><span class="delta">16.1% fewer</span></td>
-                  <td class="num"><span class="figure">120,163</span><span class="delta">23.9% fewer</span></td>
+                  <td class="num"><span class="figure">133,078</span><span class="delta">15.73% fewer</span></td>
+                  <td class="num"><span class="figure">120,718</span><span class="delta">23.55% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">JSON</th>
-                  <td class="num"><span class="figure">54</span></td>
+                  <td class="num"><span class="figure">54</span><span class="delta">786,947 bytes</span></td>
                   <td class="num"><span class="figure">303,448</span></td>
-                  <td class="num"><span class="figure">208,861</span><span class="delta">31.2% fewer</span></td>
-                  <td class="num"><span class="figure">199,066</span><span class="delta">34.4% fewer</span></td>
+                  <td class="num"><span class="figure">208,904</span><span class="delta">31.16% fewer</span></td>
+                  <td class="num"><span class="figure">199,130</span><span class="delta">34.38% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Markdown</th>
-                  <td class="num"><span class="figure">50</span></td>
+                  <td class="num"><span class="figure">50</span><span class="delta">417,906 bytes</span></td>
                   <td class="num"><span class="figure">100,504</span></td>
-                  <td class="num"><span class="figure">87,631</span><span class="delta">12.8% fewer</span></td>
-                  <td class="num"><span class="figure">78,619</span><span class="delta">21.8% fewer</span></td>
+                  <td class="num"><span class="figure">87,897</span><span class="delta">12.54% fewer</span></td>
+                  <td class="num"><span class="figure">78,914</span><span class="delta">21.48% fewer</span></td>
                 </tr>
                 <tr>
                   <th scope="row">All</th>
-                  <td class="num"><span class="figure">37,417</span></td>
+                  <td class="num"><span class="figure">37,417</span><span class="delta">6,182,186 bytes</span></td>
                   <td class="num"><span class="figure">1,635,184</span></td>
-                  <td class="num"><span class="figure">1,330,803</span><span class="delta">18.6% fewer</span></td>
-                  <td class="num"><span class="figure">1,225,176</span><span class="delta">25.1% fewer</span></td>
+                  <td class="num"><span class="figure">1,335,348</span><span class="delta">18.34% fewer</span></td>
+                  <td class="num"><span class="figure">1,230,956</span><span class="delta">24.72% fewer</span></td>
                 </tr>
               </tbody>
             </table>
             <table class="narrow" role="table">
-              <caption>Transfer sample. The ten groups sum to All. The percentage is fewer tokens than o200k_base on the same text, rounded from the exact counts.</caption>
+              <caption>Main sample. All is the sum of ten groups. Each percentage shows how many fewer tokens VYPR used than o200k_base on the same text.</caption>
               <tbody role="rowgroup">
                 <tr class="lead" role="row">
                   <th scope="row" role="rowheader"><span class="who">Italian</span><span class="metric">Documents</span></th>
                   <td class="num" role="cell"><span class="figure">611</span></td>
+                </tr>
+                <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">104,594</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">o200k_base</span></th>
@@ -853,11 +858,11 @@
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">20,849</span><span class="delta">16.9% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">20,906</span><span class="delta">16.70% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">18,850</span><span class="delta">24.9% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">18,921</span><span class="delta">24.61% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -866,16 +871,20 @@
                   <td class="num" role="cell"><span class="figure">9,506</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">782,216</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">174,294</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">163,204</span><span class="delta">6.4% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">163,683</span><span class="delta">6.09% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">149,394</span><span class="delta">14.3% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">150,096</span><span class="delta">13.88% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -884,16 +893,20 @@
                   <td class="num" role="cell"><span class="figure">3,997</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">442,125</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">146,999</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">111,618</span><span class="delta">24.1% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">111,672</span><span class="delta">24.03% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">104,281</span><span class="delta">29.1% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">104,378</span><span class="delta">28.99% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -902,16 +915,20 @@
                   <td class="num" role="cell"><span class="figure">7,028</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">799,810</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">223,302</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">155,484</span><span class="delta">30.4% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">155,833</span><span class="delta">30.21% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">143,968</span><span class="delta">35.5% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">144,470</span><span class="delta">35.30% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -920,16 +937,20 @@
                   <td class="num" role="cell"><span class="figure">4,381</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">491,669</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">131,726</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">105,675</span><span class="delta">19.8% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">106,005</span><span class="delta">19.53% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">97,793</span><span class="delta">25.8% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">98,225</span><span class="delta">25.43% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -938,16 +959,20 @@
                   <td class="num" role="cell"><span class="figure">6,935</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">799,899</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">190,752</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">182,130</span><span class="delta">4.5% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">183,542</span><span class="delta">3.78% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">165,471</span><span class="delta">13.3% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">167,194</span><span class="delta">12.35% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -956,16 +981,20 @@
                   <td class="num" role="cell"><span class="figure">4,739</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">799,727</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">181,151</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">162,807</span><span class="delta">10.1% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">163,828</span><span class="delta">9.56% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">147,571</span><span class="delta">18.5% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">148,910</span><span class="delta">17.80% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -974,16 +1003,20 @@
                   <td class="num" role="cell"><span class="figure">116</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">757,293</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">157,911</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">132,544</span><span class="delta">16.1% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">133,078</span><span class="delta">15.73% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">120,163</span><span class="delta">23.9% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">120,718</span><span class="delta">23.55% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -992,16 +1025,20 @@
                   <td class="num" role="cell"><span class="figure">54</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">786,947</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">303,448</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">208,861</span><span class="delta">31.2% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">208,904</span><span class="delta">31.16% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">199,066</span><span class="delta">34.4% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">199,130</span><span class="delta">34.38% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -1010,16 +1047,20 @@
                   <td class="num" role="cell"><span class="figure">50</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">417,906</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">100,504</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">87,631</span><span class="delta">12.8% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">87,897</span><span class="delta">12.54% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">78,619</span><span class="delta">21.8% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">78,914</span><span class="delta">21.48% fewer</span></td>
                 </tr>
               </tbody>
               <tbody role="rowgroup">
@@ -1028,25 +1069,29 @@
                   <td class="num" role="cell"><span class="figure">37,417</span></td>
                 </tr>
                 <tr class="follow" role="row">
+                  <th scope="row" role="rowheader"><span class="who sr-only">All, </span><span class="metric">Bytes</span></th>
+                  <td class="num" role="cell"><span class="figure">6,182,186</span></td>
+                </tr>
+                <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">All, </span><span class="metric">o200k_base</span></th>
                   <td class="num" role="cell"><span class="figure">1,635,184</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">All, </span><span class="metric">VYPR 100k</span></th>
-                  <td class="num" role="cell"><span class="figure">1,330,803</span><span class="delta">18.6% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">1,335,348</span><span class="delta">18.34% fewer</span></td>
                 </tr>
                 <tr class="follow" role="row">
                   <th scope="row" role="rowheader"><span class="who sr-only">All, </span><span class="metric">VYPR 200k</span></th>
-                  <td class="num" role="cell"><span class="figure">1,225,176</span><span class="delta">25.1% fewer</span></td>
+                  <td class="num" role="cell"><span class="figure">1,230,956</span><span class="delta">24.72% fewer</span></td>
                 </tr>
               </tbody>
             </table>
           </details>
           <details>
             <summary>Token counts for other tools</summary>
-            <p>VYPR 100k used 11.89% fewer tokens than Command A+ (1,510,424), the lowest peer total at 100k. VYPR 200k used 15.76% fewer tokens than the matched 200k whitespace BPE with CNF parsing (1,454,317), the lowest peer total at 200k. These are counts only. They do not rank encoding speed.</p>
+            <p>These totals count tokens on the same 37,417 documents. The five product files differ in vocabulary size and training data.</p>
             <table class="fit" role="table">
-              <caption>Five product files on the transfer sample, plus VYPR. The name is the file that was measured. These products use different training text and vocabulary sizes. Counts only.</caption>
+              <caption>Main sample. Token counts for both VYPR sizes and five product files. The products differ in vocabulary size and training data.</caption>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader">Tokenizer</th>
@@ -1056,14 +1101,14 @@
               <tbody role="rowgroup">
                 <tr role="row">
                   <th scope="row" role="rowheader">VYPR 100k</th>
-                  <td class="num" role="cell"><span class="figure">1,330,803</span></td>
+                  <td class="num" role="cell"><span class="figure">1,335,348</span></td>
                 </tr>
                 <tr role="row">
                   <th scope="row" role="rowheader">VYPR 200k</th>
-                  <td class="num" role="cell"><span class="figure">1,225,176</span></td>
+                  <td class="num" role="cell"><span class="figure">1,230,956</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">Command A+<span class="delta">Lowest peer total at 100k</span></th>
+                  <th scope="row" role="rowheader">Command A+</th>
                   <td class="num" role="cell"><span class="figure">1,510,424</span></td>
                 </tr>
                 <tr role="row">
@@ -1079,14 +1124,14 @@
                   <td class="num" role="cell"><span class="figure">1,949,721</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">o200k_base</th>
+                  <th scope="row" role="rowheader">o200k_base via fastokens</th>
                   <td class="num" role="cell"><span class="figure">1,635,184</span></td>
                 </tr>
               </tbody>
             </table>
-            <p>Four matched BPE controls were counted at each size. A control is a peer only at its own size. At 100k, Command A+ remains the lowest peer. At 200k, the whitespace BPE with CNF parsing is the lowest peer.</p>
+            <p>Each VYPR size was also compared with four matching byte pair encoding (BPE) controls. Each control counts only at its own vocabulary size.</p>
             <table class="fit" role="table">
-              <caption>100k matched BPE controls on the transfer sample. A control is a peer only at 100k. Counts only.</caption>
+              <caption>Main sample. Token counts for VYPR 100k and the four 100k BPE controls.</caption>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader">Tokenizer</th>
@@ -1096,10 +1141,10 @@
               <tbody role="rowgroup">
                 <tr role="row">
                   <th scope="row" role="rowheader">VYPR 100k</th>
-                  <td class="num" role="cell"><span class="figure">1,330,803</span></td>
+                  <td class="num" role="cell"><span class="figure">1,335,348</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">100k GPT-style BPE, CNF parsing</th>
+                  <th scope="row" role="rowheader">100k GPT-style BPE, CNF parse</th>
                   <td class="num" role="cell"><span class="figure">1,664,347</span></td>
                 </tr>
                 <tr role="row">
@@ -1107,7 +1152,7 @@
                   <td class="num" role="cell"><span class="figure">1,681,134</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">100k whitespace BPE, CNF parsing</th>
+                  <th scope="row" role="rowheader">100k whitespace BPE, CNF parse</th>
                   <td class="num" role="cell"><span class="figure">1,572,056</span></td>
                 </tr>
                 <tr role="row">
@@ -1117,7 +1162,7 @@
               </tbody>
             </table>
             <table class="fit" role="table">
-              <caption>200k matched BPE controls on the transfer sample. A control is a peer only at 200k. Counts only.</caption>
+              <caption>Main sample. Token counts for VYPR 200k and the four 200k BPE controls.</caption>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader">Tokenizer</th>
@@ -1127,10 +1172,10 @@
               <tbody role="rowgroup">
                 <tr role="row">
                   <th scope="row" role="rowheader">VYPR 200k</th>
-                  <td class="num" role="cell"><span class="figure">1,225,176</span></td>
+                  <td class="num" role="cell"><span class="figure">1,230,956</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">200k GPT-style BPE, CNF parsing</th>
+                  <th scope="row" role="rowheader">200k GPT-style BPE, CNF parse</th>
                   <td class="num" role="cell"><span class="figure">1,571,475</span></td>
                 </tr>
                 <tr role="row">
@@ -1138,7 +1183,7 @@
                   <td class="num" role="cell"><span class="figure">1,586,032</span></td>
                 </tr>
                 <tr role="row">
-                  <th scope="row" role="rowheader">200k whitespace BPE, CNF parsing<span class="delta">Lowest peer total at 200k</span></th>
+                  <th scope="row" role="rowheader">200k whitespace BPE, CNF parse</th>
                   <td class="num" role="cell"><span class="figure">1,454,317</span></td>
                 </tr>
                 <tr role="row">
@@ -1150,13 +1195,13 @@
           </details>
           <details>
             <summary>Speed by language and format</summary>
-            <p>Both versions were faster overall and in six of the seven languages. English was inconclusive. Other tools were faster on code, JSON and Markdown.</p>
-            <p>On JSON, cl100k_base in the Rust tiktoken crate had the fastest competing median at 1,015.58 MB/s.</p>
-            <p>Faster means the slowest VYPR run reached every peer's fastest run. Slower means the fastest VYPR run fell below at least one peer's slowest run. Anything else is inconclusive. A median alone does not determine the verdict.</p>
+            <p>Both VYPR sizes were faster overall and in all seven languages. Other encoders were faster on code and JSON. The runs overlapped on Markdown, so the result was inconclusive.</p>
+            <p>The fastest competitor can change by group and size. Across the whole sample, cl100k_base via fastokens had the highest competing median at 167.25 MB/s. The fixed chart reference, o200k_base via fastokens, reached 162.93 MB/s.</p>
+            <p>Each configuration ran seven times. “Faster” means VYPR’s slowest run reached or exceeded every eligible competitor’s fastest run. “Slower” means another encoder’s slowest run exceeded VYPR’s fastest run. Otherwise the ranges overlap and the result is inconclusive, even when the medians differ.</p>
             <details>
               <summary>VYPR 100k speed</summary>
               <table class="wide">
-                <caption>100k. First-pass median on the transfer sample, decimal MB/s, one CPU thread. Full sample is total bytes divided by total time, not an average of the groups. The peer is the highest competing median in that group.</caption>
+                <caption>VYPR 100k. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Group</th>
@@ -1168,86 +1213,86 @@
                 <tbody>
                   <tr>
                     <th scope="row">Full sample</th>
-                    <td class="num"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">169.05<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>100k GPT-style BPE, original, fastokens</span></td>
+                    <td class="num"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">167.25<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Italian</th>
-                    <td class="num"><span class="figure">395.44<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">193.68<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>100k GPT-style BPE, original, fastokens</span></td>
+                    <td class="num"><span class="figure">482.65<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">196.01<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>100k GPT-style BPE via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">English</th>
-                    <td class="num"><span class="figure">313.77<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">301.80<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
-                    <td class="num"><span class="word">inconclusive</span></td>
+                    <td class="num"><span class="figure">391.77<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">282.38<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
+                    <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Chinese</th>
-                    <td class="num"><span class="figure">386.28<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">160.82<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">421.37<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">161.14<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>100k GPT-style BPE via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Japanese</th>
-                    <td class="num"><span class="figure">441.53<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">152.84<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">493.42<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">153.28<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Korean</th>
-                    <td class="num"><span class="figure">392.18<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">84.74<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">464.50<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">84.89<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">German</th>
-                    <td class="num"><span class="figure">304.52<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">99.28<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">399.92<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">100.17<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Spanish</th>
-                    <td class="num"><span class="figure">368.45<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">153.08<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">454.39<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">150.41<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Code</th>
-                    <td class="num"><span class="figure">425.10<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">564.74<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">456.67<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">537.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">slower</span></td>
                   </tr>
                   <tr>
                     <th scope="row">JSON</th>
-                    <td class="num"><span class="figure">521.55<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">1,015.58<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">860.40<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">1,004.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">slower</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Markdown</th>
-                    <td class="num"><span class="figure">388.81<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">477.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, fastokens</span></td>
-                    <td class="num"><span class="word">slower</span></td>
+                    <td class="num"><span class="figure">414.49<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">464.49<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via fastokens</span></td>
+                    <td class="num"><span class="word">inconclusive</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="narrow" role="table">
-                <caption>100k. First-pass median on the transfer sample, decimal MB/s, one CPU thread. Full sample is total bytes divided by total time, not an average of the groups. The peer is the highest competing median in that group.</caption>
+                <caption>VYPR 100k. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Full sample</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">169.05<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">167.25<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">100k GPT-style BPE, original, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Result</span></th>
@@ -1257,15 +1302,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Italian</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">395.44<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">482.65<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">193.68<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">196.01<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">100k GPT-style BPE, original, fastokens</td>
+                    <td class="text" role="cell">100k GPT-style BPE via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Result</span></th>
@@ -1275,33 +1320,33 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">English</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">313.77<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">391.77<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">301.80<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">282.38<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Result</span></th>
-                    <td class="num" role="cell"><span class="word">inconclusive</span></td>
+                    <td class="num" role="cell"><span class="word">faster</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Chinese</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">386.28<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">421.37<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">160.82<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">161.14<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">100k GPT-style BPE via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Result</span></th>
@@ -1311,15 +1356,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Japanese</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">441.53<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">493.42<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">152.84<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">153.28<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Result</span></th>
@@ -1329,15 +1374,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Korean</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">392.18<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">464.50<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">84.74<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">84.89<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Result</span></th>
@@ -1347,15 +1392,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">German</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">304.52<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">399.92<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">99.28<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">100.17<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Result</span></th>
@@ -1365,15 +1410,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Spanish</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">368.45<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">454.39<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">153.08<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">150.41<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, fastokens</td>
+                    <td class="text" role="cell">o200k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Result</span></th>
@@ -1383,15 +1428,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Code</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">425.10<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">456.67<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">564.74<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">537.88<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">o200k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Result</span></th>
@@ -1401,15 +1446,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">JSON</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">521.55<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">860.40<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">1,015.58<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">1,004.88<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Result</span></th>
@@ -1419,19 +1464,19 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Markdown</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">388.81<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">414.49<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">477.88<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">464.49<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, fastokens</td>
+                    <td class="text" role="cell">o200k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Result</span></th>
-                    <td class="num" role="cell"><span class="word">slower</span></td>
+                    <td class="num" role="cell"><span class="word">inconclusive</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1439,7 +1484,7 @@
             <details>
               <summary>VYPR 200k speed</summary>
               <table class="wide">
-                <caption>200k. First-pass median on the transfer sample, decimal MB/s, one CPU thread. Full sample is total bytes divided by total time, not an average of the groups. The peer is the highest competing median in that group.</caption>
+                <caption>VYPR 200k. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Group</th>
@@ -1451,86 +1496,86 @@
                 <tbody>
                   <tr>
                     <th scope="row">Full sample</th>
-                    <td class="num"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">166.12<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">167.25<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Italian</th>
-                    <td class="num"><span class="figure">325.42<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">195.06<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>200k GPT-style BPE, original, fastokens</span></td>
+                    <td class="num"><span class="figure">448.34<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">194.05<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">English</th>
-                    <td class="num"><span class="figure">275.98<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">301.80<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
-                    <td class="num"><span class="word">inconclusive</span></td>
+                    <td class="num"><span class="figure">357.56<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">282.38<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
+                    <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Chinese</th>
-                    <td class="num"><span class="figure">359.35<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">160.82<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">392.67<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">159.40<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Japanese</th>
-                    <td class="num"><span class="figure">394.51<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">152.84<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">469.60<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">153.28<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Korean</th>
-                    <td class="num"><span class="figure">334.91<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">84.74<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">432.43<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">84.89<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">German</th>
-                    <td class="num"><span class="figure">256.82<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">99.28<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">375.20<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">100.17<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Spanish</th>
-                    <td class="num"><span class="figure">307.11<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">153.08<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, fastokens</span></td>
+                    <td class="num"><span class="figure">434.25<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">150.41<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via fastokens</span></td>
                     <td class="num"><span class="word">faster</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Code</th>
-                    <td class="num"><span class="figure">358.07<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">564.74<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">394.59<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">537.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">slower</span></td>
                   </tr>
                   <tr>
                     <th scope="row">JSON</th>
-                    <td class="num"><span class="figure">535.73<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">1,015.58<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>cl100k_base, Rust tiktoken</span></td>
+                    <td class="num"><span class="figure">835.29<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">1,004.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>cl100k_base via Rust tiktoken</span></td>
                     <td class="num"><span class="word">slower</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Markdown</th>
-                    <td class="num"><span class="figure">330.72<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">477.88<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer: </span>o200k_base, fastokens</span></td>
-                    <td class="num"><span class="word">slower</span></td>
+                    <td class="num"><span class="figure">380.36<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">464.49<wbr>&nbsp;MB/s</span><span class="delta"><span class="sr-only">Peer, </span>o200k_base via fastokens</span></td>
+                    <td class="num"><span class="word">inconclusive</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="narrow" role="table">
-                <caption>200k. First-pass median on the transfer sample, decimal MB/s, one CPU thread. Full sample is total bytes divided by total time, not an average of the groups. The peer is the highest competing median in that group.</caption>
+                <caption>VYPR 200k. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Full sample</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">166.12<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">167.25<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Full sample, </span><span class="metric">Result</span></th>
@@ -1540,15 +1585,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Italian</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">325.42<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">448.34<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">195.06<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">194.05<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">200k GPT-style BPE, original, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Italian, </span><span class="metric">Result</span></th>
@@ -1558,33 +1603,33 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">English</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">275.98<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">357.56<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">301.80<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">282.38<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">English, </span><span class="metric">Result</span></th>
-                    <td class="num" role="cell"><span class="word">inconclusive</span></td>
+                    <td class="num" role="cell"><span class="word">faster</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Chinese</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">359.35<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">392.67<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">160.82<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">159.40<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Chinese, </span><span class="metric">Result</span></th>
@@ -1594,15 +1639,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Japanese</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">394.51<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">469.60<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">152.84<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">153.28<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Japanese, </span><span class="metric">Result</span></th>
@@ -1612,15 +1657,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Korean</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">334.91<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">432.43<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">84.74<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">84.89<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Korean, </span><span class="metric">Result</span></th>
@@ -1630,15 +1675,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">German</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">256.82<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">375.20<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">99.28<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">100.17<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, fastokens</td>
+                    <td class="text" role="cell">cl100k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">German, </span><span class="metric">Result</span></th>
@@ -1648,15 +1693,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Spanish</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">307.11<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">434.25<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">153.08<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">150.41<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, fastokens</td>
+                    <td class="text" role="cell">o200k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Spanish, </span><span class="metric">Result</span></th>
@@ -1666,15 +1711,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Code</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">358.07<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">394.59<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">564.74<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">537.88<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">o200k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Code, </span><span class="metric">Result</span></th>
@@ -1684,15 +1729,15 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">JSON</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">535.73<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">835.29<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">1,015.58<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">1,004.88<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">cl100k_base, Rust tiktoken</td>
+                    <td class="text" role="cell">cl100k_base via Rust tiktoken</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">JSON, </span><span class="metric">Result</span></th>
@@ -1702,19 +1747,19 @@
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">Markdown</span><span class="metric">VYPR</span></th>
-                    <td class="num" role="cell"><span class="figure">330.72<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">380.36<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Fastest other median</span></th>
-                    <td class="num" role="cell"><span class="figure">477.88<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">464.49<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Peer</span></th>
-                    <td class="text" role="cell">o200k_base, fastokens</td>
+                    <td class="text" role="cell">o200k_base via fastokens</td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">Markdown, </span><span class="metric">Result</span></th>
-                    <td class="num" role="cell"><span class="word">slower</span></td>
+                    <td class="num" role="cell"><span class="word">inconclusive</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1722,7 +1767,7 @@
             <details>
               <summary>Speed across all seven runs</summary>
               <table class="wide">
-                <caption>Full transfer sample, seven runs, decimal MB/s. Slowest and fastest are the extrema. Grouped by tokenizer, not ranked by speed. A median alone does not determine the result.</caption>
+                <caption>First pass on the main sample, in decimal MB/s. The minimum, median and maximum cover seven runs per configuration.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Encoder</th>
@@ -1734,176 +1779,76 @@
                 <tbody>
                   <tr>
                     <th scope="row">VYPR 100k</th>
-                    <td class="num"><span class="figure">364.46<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">396.78<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">451.07<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">470.56<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr>
                     <th scope="row">VYPR 200k</th>
-                    <td class="num"><span class="figure">312.51<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">349.90<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">424.26<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">458.47<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">o200k_base, fastokens</th>
-                    <td class="num"><span class="figure">163.57<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">165.95<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">169.40<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">o200k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">160.16<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">164.80<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">168.88<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, fastokens</th>
-                    <td class="num"><span class="figure">161.71<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">166.12<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">171.67<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">149.50<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">154.02<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">156.05<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">100k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">97.74<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">169.05<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">171.70<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">200k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">131.04<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">158.56<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">163.33<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row">o200k_base via fastokens</th>
+                    <td class="num"><span class="figure">88.85<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">162.93<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">169.55<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="narrow" role="table">
-                <caption>Full transfer sample, seven runs, decimal MB/s. Slowest and fastest are the extrema. Grouped by tokenizer, not ranked by speed. A median alone does not determine the result.</caption>
+                <caption>First pass on the main sample, in decimal MB/s. The minimum, median and maximum cover seven runs per configuration.</caption>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 100k</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">364.46<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">451.07<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">385.28<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">459.90<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">396.78<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">470.56<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 200k</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">312.51<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">424.26<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">338.69<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">430.21<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">349.90<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">458.47<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, fastokens</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">163.57<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row" role="rowheader"><span class="who">o200k_base via fastokens</span><span class="metric">Slowest</span></th>
+                    <td class="num" role="cell"><span class="figure">88.85<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, fastokens, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">165.95<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Median</span></th>
+                    <td class="num" role="cell"><span class="figure">162.93<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, fastokens, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">169.40<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, Rust tiktoken</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">160.16<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, Rust tiktoken, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">164.80<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, Rust tiktoken, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">168.88<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, fastokens</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">161.71<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, fastokens, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">166.12<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, fastokens, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">171.67<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, Rust tiktoken</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">149.50<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, Rust tiktoken, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">154.02<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, Rust tiktoken, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">156.05<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">100k GPT-style BPE, original, fastokens</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">97.74<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, original, fastokens, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">169.05<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, original, fastokens, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">171.70<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">200k GPT-style BPE, original, fastokens</span><span class="metric">Slowest</span></th>
-                    <td class="num" role="cell"><span class="figure">131.04<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, original, fastokens, </span><span class="metric">Median</span></th>
-                    <td class="num" role="cell"><span class="figure">158.56<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, original, fastokens, </span><span class="metric">Fastest</span></th>
-                    <td class="num" role="cell"><span class="figure">163.33<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Fastest</span></th>
+                    <td class="num" role="cell"><span class="figure">169.55<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
               </table>
             </details>
             <details>
               <summary>Repeat, decode, load time and memory</summary>
-              <p>Some peers benefit substantially from cache reuse. In fastokens, cl100k_base rises from 166.12 MB/s on the first pass to 300.35 MB/s on the immediate repeat. VYPR stays near its first-pass rate, at 384.71 MB/s for 100k and 335.64 MB/s for 200k. The Rust tiktoken crate stays near its first pass as well. These repeat figures are medians, not a second verdict.</p>
-              <p>Load time is separate from the encode rate. The median load was 847.35 ms for VYPR 200k and 5.65 ms for cl100k_base in the Rust crate.</p>
+              <p>On a second pass over the same text, VYPR 100k encoded 474.27 MB/s and VYPR 200k encoded 435.32 MB/s. The fixed reference encoded 283.75 MB/s. Only the first pass determines the speed results above.</p>
+              <p>Loading was timed separately. Peak memory covers the whole process, including inputs and outputs.</p>
               <table class="wide">
-                <caption>Median repeat and decode on the full transfer sample, decimal MB/s. Repeat is an immediate second pass. It is not a second verdict. Grouped by tokenizer, not ranked by speed.</caption>
+                <caption>Main sample. Median speeds in decimal MB/s for encoding the same text again and decoding the tokens back to text.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Encoder</th>
@@ -1914,131 +1859,56 @@
                 <tbody>
                   <tr>
                     <th scope="row">VYPR 100k</th>
-                    <td class="num"><span class="figure">384.71<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">476.24<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">474.27<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">461.72<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr>
                     <th scope="row">VYPR 200k</th>
-                    <td class="num"><span class="figure">335.64<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">445.41<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">435.32<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">433.90<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">o200k_base, fastokens</th>
-                    <td class="num"><span class="figure">290.67<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">115.67<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">o200k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">164.78<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">450.88<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, fastokens</th>
-                    <td class="num"><span class="figure">300.35<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">107.20<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">153.51<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">458.99<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">100k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">290.60<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">129.00<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">200k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">269.42<wbr>&nbsp;MB/s</span></td>
-                    <td class="num"><span class="figure">129.23<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row">o200k_base via fastokens</th>
+                    <td class="num"><span class="figure">283.75<wbr>&nbsp;MB/s</span></td>
+                    <td class="num"><span class="figure">112.10<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="narrow" role="table">
-                <caption>Median repeat and decode on the full transfer sample, decimal MB/s. Repeat is an immediate second pass. It is not a second verdict. Grouped by tokenizer, not ranked by speed.</caption>
+                <caption>Main sample. Median speeds in decimal MB/s for encoding the same text again and decoding the tokens back to text.</caption>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 100k</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">384.71<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">474.27<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">476.24<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">461.72<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 200k</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">335.64<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">435.32<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">445.41<wbr>&nbsp;MB/s</span></td>
+                    <td class="num" role="cell"><span class="figure">433.90<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, fastokens</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">290.67<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row" role="rowheader"><span class="who">o200k_base via fastokens</span><span class="metric">Repeat</span></th>
+                    <td class="num" role="cell"><span class="figure">283.75<wbr>&nbsp;MB/s</span></td>
                   </tr>
                   <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, fastokens, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">115.67<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, Rust tiktoken</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">164.78<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, Rust tiktoken, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">450.88<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, fastokens</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">300.35<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, fastokens, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">107.20<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, Rust tiktoken</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">153.51<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, Rust tiktoken, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">458.99<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">100k GPT-style BPE, original, fastokens</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">290.60<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, original, fastokens, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">129.00<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">200k GPT-style BPE, original, fastokens</span><span class="metric">Repeat</span></th>
-                    <td class="num" role="cell"><span class="figure">269.42<wbr>&nbsp;MB/s</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, original, fastokens, </span><span class="metric">Decode</span></th>
-                    <td class="num" role="cell"><span class="figure">129.23<wbr>&nbsp;MB/s</span></td>
+                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Decode</span></th>
+                    <td class="num" role="cell"><span class="figure">112.10<wbr>&nbsp;MB/s</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="wide">
-                <caption>Median load time and peak process memory on the full transfer sample. Load time is outside the encode rate. Peak memory is mebibytes and includes inputs and outputs. Grouped by tokenizer, not ranked.</caption>
+                <caption>Load time in milliseconds and peak process memory in MiB, including inputs and outputs.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Encoder</th>
@@ -2049,126 +1919,51 @@
                 <tbody>
                   <tr>
                     <th scope="row">VYPR 100k</th>
-                    <td class="num"><span class="figure">389.80<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">156.95<wbr>&nbsp;MiB</span></td>
+                    <td class="num"><span class="figure">271.63<wbr>&nbsp;ms</span></td>
+                    <td class="num"><span class="figure">134.80<wbr>&nbsp;MiB</span></td>
                   </tr>
                   <tr>
                     <th scope="row">VYPR 200k</th>
-                    <td class="num"><span class="figure">847.35<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">188.86<wbr>&nbsp;MiB</span></td>
+                    <td class="num"><span class="figure">552.31<wbr>&nbsp;ms</span></td>
+                    <td class="num"><span class="figure">141.39<wbr>&nbsp;MiB</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">o200k_base, fastokens</th>
-                    <td class="num"><span class="figure">454.99<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">304.86<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">o200k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">11.31<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">95.02<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, fastokens</th>
-                    <td class="num"><span class="figure">181.07<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">167.11<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">cl100k_base, Rust tiktoken</th>
-                    <td class="num"><span class="figure">5.65<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">84.94<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">100k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">164.37<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">187.92<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">200k GPT-style BPE, original, fastokens</th>
-                    <td class="num"><span class="figure">378.19<wbr>&nbsp;ms</span></td>
-                    <td class="num"><span class="figure">342.98<wbr>&nbsp;MiB</span></td>
+                    <th scope="row">o200k_base via fastokens</th>
+                    <td class="num"><span class="figure">461.69<wbr>&nbsp;ms</span></td>
+                    <td class="num"><span class="figure">305.00<wbr>&nbsp;MiB</span></td>
                   </tr>
                 </tbody>
               </table>
               <table class="narrow" role="table">
-                <caption>Median load time and peak process memory on the full transfer sample. Load time is outside the encode rate. Peak memory is mebibytes and includes inputs and outputs. Grouped by tokenizer, not ranked.</caption>
+                <caption>Load time in milliseconds and peak process memory in MiB, including inputs and outputs.</caption>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 100k</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">389.80<wbr>&nbsp;ms</span></td>
+                    <td class="num" role="cell"><span class="figure">271.63<wbr>&nbsp;ms</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">156.95<wbr>&nbsp;MiB</span></td>
+                    <td class="num" role="cell"><span class="figure">134.80<wbr>&nbsp;MiB</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
                     <th scope="row" role="rowheader"><span class="who">VYPR 200k</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">847.35<wbr>&nbsp;ms</span></td>
+                    <td class="num" role="cell"><span class="figure">552.31<wbr>&nbsp;ms</span></td>
                   </tr>
                   <tr class="follow" role="row">
                     <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">188.86<wbr>&nbsp;MiB</span></td>
+                    <td class="num" role="cell"><span class="figure">141.39<wbr>&nbsp;MiB</span></td>
                   </tr>
                 </tbody>
                 <tbody role="rowgroup">
                   <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, fastokens</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">454.99<wbr>&nbsp;ms</span></td>
+                    <th scope="row" role="rowheader"><span class="who">o200k_base via fastokens</span><span class="metric">Load</span></th>
+                    <td class="num" role="cell"><span class="figure">461.69<wbr>&nbsp;ms</span></td>
                   </tr>
                   <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, fastokens, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">304.86<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">o200k_base, Rust tiktoken</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">11.31<wbr>&nbsp;ms</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base, Rust tiktoken, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">95.02<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, fastokens</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">181.07<wbr>&nbsp;ms</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, fastokens, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">167.11<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">cl100k_base, Rust tiktoken</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">5.65<wbr>&nbsp;ms</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, Rust tiktoken, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">84.94<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">100k GPT-style BPE, original, fastokens</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">164.37<wbr>&nbsp;ms</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, original, fastokens, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">187.92<wbr>&nbsp;MiB</span></td>
-                  </tr>
-                </tbody>
-                <tbody role="rowgroup">
-                  <tr class="lead" role="row">
-                    <th scope="row" role="rowheader"><span class="who">200k GPT-style BPE, original, fastokens</span><span class="metric">Load</span></th>
-                    <td class="num" role="cell"><span class="figure">378.19<wbr>&nbsp;ms</span></td>
-                  </tr>
-                  <tr class="follow" role="row">
-                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, original, fastokens, </span><span class="metric">Peak memory</span></th>
-                    <td class="num" role="cell"><span class="figure">342.98<wbr>&nbsp;MiB</span></td>
+                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Peak memory</span></th>
+                    <td class="num" role="cell"><span class="figure">305.00<wbr>&nbsp;MiB</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -2176,82 +1971,251 @@
           </details>
           <details>
             <summary>How I ran the tests</summary>
-            <p>These are local development results from the same two fixed VYPR Scale40 dictionaries, their suffix policies and the Rust encoder. They were selected after comparing variants on development data. The original proposed variant missed Korean by 332 tokens at 100k. Training used five aggregate reference counts to set the weights.</p>
-            <p>The tests do not establish independent generalization, algorithmic novelty, universal leadership or language-model quality. Fewer tokens here do not, by themselves, mean a lower model bill, faster generation or higher accuracy.</p>
-            <p>The transfer sample has 6,182,186 UTF-8 bytes in 37,417 documents. The separate development bank has 40,801 documents and 16,768,165 bytes, in six groups: English, Italian, Chinese/Japanese/Korean, code, JSON and Markdown. Exact reconstruction was checked on both, 78,218 documents per size. The public claim covers these inputs. It does not cover every possible byte string.</p>
-            <p>The computer is an Apple M4 with 16 GiB of memory, one CPU thread, and no GPU measurement. The program is native Rust 1.99 in a release build. Each configuration ran in seven fresh processes. A process warmed up on the separate bank, then timed the first pass, an immediate repeat and decode. The batch includes materialized token IDs and document boundaries. The rate is total bytes divided by the summed time in that process. Tables show medians, in decimal MB/s, where 1 MB is 1,000,000 bytes. Loading is timed separately. Peak memory is the process peak, in mebibytes, including inputs and outputs.</p>
-            <p>Each size has nine count comparators: five fixed product files and four matched BPE controls. The products were trained on different text and have different vocabulary sizes. The speed panel is smaller and was selected separately: five competing runtimes per size. cl100k_base and o200k_base are in that panel at both sizes. Each GPT-style vocabulary is eligible only at its own size. o200k_base and cl100k_base were timed with fastokens 0.3.7 and with the native Rust tiktoken crate 5.9.2. fastokens is not the Python tiktoken library. The same token count can have a different speed in another engine.</p>
-            <p>Faster means the slowest VYPR run reached every peer's fastest run. Slower means the fastest VYPR run fell below at least one peer's slowest run. Anything else is inconclusive. Ranges are descriptive. A median alone does not determine the verdict.</p>
+            <p>VYPR learns when a shorter piece at the start of a string can reduce the total number of pieces. On repeated text it can reuse decisions after checking the relevant bytes. These runs used no final repair pass.</p>
+            <p>Comparisons on development data influenced which versions I selected. Five aggregate token counts from other tokenizers informed training. A shorter sequence alone cannot establish lower model costs, faster generation or better answers.</p>
+            <p>The main sample contained 37,417 documents and 6,182,186 bytes. The separate development sample contained 40,801 documents in six groups. Each VYPR size reconstructed all 78,218 checked documents byte for byte.</p>
+            <p>I ran each configuration seven times on one native Rust thread on an Apple M4 with 16 GiB of memory. Each fresh process warmed up on the separate sample. I timed the first pass, a repeat pass and decoding. Dividing the original bytes by elapsed seconds and then by 1,000,000 gives decimal MB/s.</p>
+            <p>The two linked executables used the same timing code. The versions were Rust tiktoken 5.9.2 and fastokens 0.3.7. Each VYPR size faced 20 eligible implementations with nine distinct count references.</p>
+            <p>Five references were product files and four were BPE controls matched by vocabulary size. Different implementations can produce the same number of tokens at different speeds.</p>
             <details>
-              <summary>Separate bank counts</summary>
-              <p>The separate bank is a count cross-check. Transfer speeds are not applied to it. On the whole bank, VYPR 100k used 12.46% fewer tokens than the 100k whitespace BPE with CNF parsing (3,840,899), the lowest eligible peer total. VYPR 200k used 16.13% fewer than the 200k whitespace BPE with CNF parsing (3,597,638). The 100k Chinese/Japanese/Korean margin was only 1,756 tokens against its best matched control, much smaller than the whole-bank gap.</p>
-              <table class="fit" role="table">
-                <caption>Separate development bank, 40,801 documents, 16,768,165 bytes. Token counts only. No encode speed. A matched control is a peer only at its own size.</caption>
-                <thead role="rowgroup">
-                  <tr role="row">
-                    <th scope="col" role="columnheader">Tokenizer</th>
-                    <th scope="col" class="num" role="columnheader">Tokens</th>
+              <summary>Separate sample counts</summary>
+              <p>The separate sample was used for warmup. Its token counts are listed alongside the main sample for comparison. All reported speeds are for the main sample.</p>
+              <table class="wide">
+                <caption>Total tokens per sample. The main sample has 37,417 documents in ten groups. The separate development sample has 40,801 documents in six groups.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tokenizer</th>
+                    <th scope="col" class="num">Main sample</th>
+                    <th scope="col" class="num">Separate sample</th>
                   </tr>
                 </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">VYPR 100k</th>
+                    <td class="num"><span class="figure">1,335,348</span></td>
+                    <td class="num"><span class="figure">3,368,680</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">VYPR 200k</th>
+                    <td class="num"><span class="figure">1,230,956</span></td>
+                    <td class="num"><span class="figure">3,025,701</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Command A+</th>
+                    <td class="num"><span class="figure">1,510,424</span></td>
+                    <td class="num"><span class="figure">4,475,055</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gemma (Xenova file)</th>
+                    <td class="num"><span class="figure">1,703,076</span></td>
+                    <td class="num"><span class="figure">5,017,813</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Llama 3 (Xenova file)</th>
+                    <td class="num"><span class="figure">1,688,792</span></td>
+                    <td class="num"><span class="figure">4,784,964</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">cl100k_base</th>
+                    <td class="num"><span class="figure">1,949,721</span></td>
+                    <td class="num"><span class="figure">5,184,464</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">o200k_base via fastokens</th>
+                    <td class="num"><span class="figure">1,635,184</span></td>
+                    <td class="num"><span class="figure">4,704,053</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100k GPT-style BPE, CNF parse</th>
+                    <td class="num"><span class="figure">1,664,347</span></td>
+                    <td class="num"><span class="figure">4,400,480</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100k GPT-style BPE, original</th>
+                    <td class="num"><span class="figure">1,681,134</span></td>
+                    <td class="num"><span class="figure">4,560,092</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100k whitespace BPE, CNF parse</th>
+                    <td class="num"><span class="figure">1,572,056</span></td>
+                    <td class="num"><span class="figure">3,840,899</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100k whitespace BPE, original</th>
+                    <td class="num"><span class="figure">1,605,173</span></td>
+                    <td class="num"><span class="figure">3,864,796</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">200k GPT-style BPE, CNF parse</th>
+                    <td class="num"><span class="figure">1,571,475</span></td>
+                    <td class="num"><span class="figure">4,243,283</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">200k GPT-style BPE, original</th>
+                    <td class="num"><span class="figure">1,586,032</span></td>
+                    <td class="num"><span class="figure">4,397,363</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">200k whitespace BPE, CNF parse</th>
+                    <td class="num"><span class="figure">1,454,317</span></td>
+                    <td class="num"><span class="figure">3,597,638</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">200k whitespace BPE, original</th>
+                    <td class="num"><span class="figure">1,487,008</span></td>
+                    <td class="num"><span class="figure">3,616,671</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="narrow" role="table">
+                <caption>Total tokens per sample. The main sample has 37,417 documents in ten groups. The separate development sample has 40,801 documents in six groups.</caption>
                 <tbody role="rowgroup">
-                  <tr role="row">
-                    <th scope="row" role="rowheader">VYPR 100k</th>
-                    <td class="num" role="cell"><span class="figure">3,362,314</span></td>
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">VYPR 100k</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,335,348</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">VYPR 200k</th>
-                    <td class="num" role="cell"><span class="figure">3,017,357</span></td>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">VYPR 100k, </span><span class="metric">Separate sample</span></th>
+                    <td class="num" role="cell"><span class="figure">3,368,680</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">Command A+</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">VYPR 200k</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,230,956</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">VYPR 200k, </span><span class="metric">Separate sample</span></th>
+                    <td class="num" role="cell"><span class="figure">3,025,701</span></td>
+                  </tr>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">Command A+</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,510,424</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">Command A+, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,475,055</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">Gemma (Xenova file)</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">Gemma (Xenova file)</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,703,076</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">Gemma (Xenova file), </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">5,017,813</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">Llama 3 (Xenova file)</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">Llama 3 (Xenova file)</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,688,792</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">Llama 3 (Xenova file), </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,784,964</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">cl100k_base</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">cl100k_base</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,949,721</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">cl100k_base, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">5,184,464</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">o200k_base</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">o200k_base via fastokens</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,635,184</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">o200k_base via fastokens, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,704,053</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">100k GPT-style BPE, CNF parsing</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">100k GPT-style BPE, CNF parse</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,664,347</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, CNF parse, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,400,480</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">100k GPT-style BPE, original</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">100k GPT-style BPE, original</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,681,134</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">100k GPT-style BPE, original, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,560,092</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">100k whitespace BPE, CNF parsing<span class="delta">Lowest eligible 100k peer on this bank</span></th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">100k whitespace BPE, CNF parse</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,572,056</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">100k whitespace BPE, CNF parse, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">3,840,899</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">100k whitespace BPE, original</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">100k whitespace BPE, original</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,605,173</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">100k whitespace BPE, original, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">3,864,796</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">200k GPT-style BPE, CNF parsing</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">200k GPT-style BPE, CNF parse</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,571,475</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, CNF parse, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,243,283</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">200k GPT-style BPE, original</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">200k GPT-style BPE, original</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,586,032</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">200k GPT-style BPE, original, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">4,397,363</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">200k whitespace BPE, CNF parsing<span class="delta">Lowest eligible 200k peer on this bank</span></th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">200k whitespace BPE, CNF parse</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,454,317</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">200k whitespace BPE, CNF parse, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">3,597,638</span></td>
                   </tr>
-                  <tr role="row">
-                    <th scope="row" role="rowheader">200k whitespace BPE, original</th>
+                </tbody>
+                <tbody role="rowgroup">
+                  <tr class="lead" role="row">
+                    <th scope="row" role="rowheader"><span class="who">200k whitespace BPE, original</span><span class="metric">Main sample</span></th>
+                    <td class="num" role="cell"><span class="figure">1,487,008</span></td>
+                  </tr>
+                  <tr class="follow" role="row">
+                    <th scope="row" role="rowheader"><span class="who sr-only">200k whitespace BPE, original, </span><span class="metric">Separate sample</span></th>
                     <td class="num" role="cell"><span class="figure">3,616,671</span></td>
                   </tr>
                 </tbody>
@@ -2365,8 +2329,8 @@
         const values = speed ? speeds : counts.get(sample.value);
         const largest = Math.max(...values);
         chart.setAttribute("aria-label", speed
-          ? "Megabytes of text split per second, higher is faster"
-          : "Approximate pieces for every 100 used by o200k_base");
+          ? "Median first-pass encoding in MB/s, rounded. Higher is faster. Fixed reference, o200k_base via fastokens."
+          : "Approximate pieces for every 100 used by o200k_base via fastokens");
         columns.forEach((column, i) => {
           column.style.setProperty("--level", values[i] / largest);
           column.querySelector("strong").textContent = Math.round(speed ? values[i] : 100 * values[i] / values[0]);
@@ -2375,12 +2339,14 @@
 
         const highlight = document.createElement("mark");
         if (speed) {
-          highlight.textContent = (small / reference).toFixed(2) + " times";
-          caption.replaceChildren("VYPR Small split ", highlight, " as much text per second as o200k_base. MB/s means megabytes per second.");
+          highlight.textContent = small.toFixed(2) + " MB/s";
+          caption.replaceChildren("On the first pass, VYPR 100k encoded ", highlight,
+            ", VYPR 200k encoded ", large.toFixed(2), "\u00a0MB/s and o200k_base via fastokens encoded ",
+            reference.toFixed(2), "\u00a0MB/s.");
         } else {
           const ratio = values[2] / values[0];
-          highlight.textContent = ((1 - ratio) * 100).toFixed(1) + "% fewer";
-          caption.replaceChildren("For every 100 pieces o200k_base used, VYPR Large needed about ",
+          highlight.textContent = ((1 - ratio) * 100).toFixed(2) + "% fewer";
+          caption.replaceChildren("For every 100 pieces o200k_base used, VYPR 200k needed about ",
             String(Math.round(100 * ratio)), ". That’s ", highlight, ".");
         }
       }
