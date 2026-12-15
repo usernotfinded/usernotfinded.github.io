@@ -2265,14 +2265,14 @@
     <section id="atom" aria-labelledby="atom-title">
       <header class="atom-intro">
         <h2 id="atom-title">Atom</h2>
-        <p>An AI language model in development</p>
+        <p>I’m building Atom from scratch, on my own. It’s an AI model that predicts what comes next in text. After “A butterfly lands on a ...” you might guess “flower.”</p>
       </header>
       <div class="measure">
-        <p>Most language models learn by making small adjustments over and over. With Atom, I’m developing a way to calculate the numbers that guide its predictions directly.</p>
-        <p>To my knowledge, I’m the first to use this combination of techniques to build a language model.</p>
+        <p>I want Atom to be cheap to build and run well on a normal laptop. That way, powerful AI wouldn’t depend on huge data centers alone.</p>
+        <p>Both Pythia models score better than Atom on this test. My next goal is to beat Pythia-14M on a public benchmark by 17 January 2027.</p>
         <details class="more">
-          <summary>Atom’s early prediction tests</summary>
-          <p>I tested how well Atom and two other AI models could predict what came next in eight articles. <strong>Lower scores mean better predictions.</strong></p>
+          <summary>Atom’s test results</summary>
+          <p>I tested all three models on the first 8 articles of the WikiText-103 test set (156,002 bytes). Scores are in bits per byte. <strong>Lower is better.</strong></p>
           <ul class="scores" aria-label="Prediction scores in bits per byte, lower is better">
             <li>
               <span>Atom</span>
@@ -2290,8 +2290,8 @@
               <span class="val">1.23</span>
             </li>
           </ul>
-          <p>I measured bits per byte on the first eight articles of the WikiText-103 test set (156,002 bytes). Both Pythia models made better predictions than Atom on this sample.</p>
-          <p>Atom computes its weights directly. The usual method of adjusting them through repeated small corrections is called gradient descent.</p>
+          <p>Results will be updated here.</p>
+          <p>How Atom works is not public yet.</p>
         </details>
       </div>
     </section>
