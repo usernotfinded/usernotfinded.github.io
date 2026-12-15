@@ -14,11 +14,11 @@
       color-scheme: light dark;
       --paper: #fafaf7;
       --ink: #1c1b19;
-      --accent: #4d7c0f;
       --wash: #edf0e7;
       --muted: #555950;
       --track: #dedfd6;
       --field: #d3f57b;
+      accent-color: var(--field);
       --print: #191b13;
       --light: #fafaf7;
       --dark: #1a1916;
@@ -36,7 +36,6 @@
       :root {
         --paper: #1a1916;
         --ink: #f3f1ea;
-        --accent: #c6f135;
         --wash: #292b23;
         --muted: #c4c6bc;
         --track: #41433a;
@@ -45,6 +44,8 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background-color: var(--field); color: var(--print); }
+    mark { background-color: var(--field); color: var(--print); padding-inline: .14em; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       margin: 0;
@@ -168,7 +169,7 @@
       background-color: var(--ink);
       border-radius: 3rem;
     }
-    .action:hover { background-color: var(--accent); }
+    .action:hover { background-color: var(--field); color: var(--print); }
     .action:focus-visible { outline-color: var(--ink); }
     .action svg, .switch svg { width: 1.2em; height: 1.2em; flex: none; }
 
@@ -184,7 +185,7 @@
       height: calc(100svh - 2 * var(--edge));
       min-height: 31rem;
     }
-    .plate figcaption, .parts, .foot, .scores li, .bars li {
+    .plate figcaption, .parts, .foot, .compare-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -229,21 +230,116 @@
     #results { grid-area: test; }
     #atom { grid-area: atom; margin-bottom: calc(var(--gap) * .75); }
     .reading { padding-top: var(--gap); min-width: 0; scroll-margin-top: calc(-.5 * var(--gap)); }
-    .measure { max-width: 46ch; }
-    #results .measure { max-width: 100%; }
     .reading h2 { font-size: var(--example); margin-bottom: 1.25rem; }
-    .bars, .scores {
-      display: grid;
-      gap: .8rem;
-      margin-block: 1.55rem;
+    .comparison, .scores {
+      container-type: inline-size;
       font-size: var(--small);
       font-variant-numeric: tabular-nums;
+      margin-block: 1.75rem;
     }
-    .bars li, .scores li { flex-wrap: wrap; row-gap: .35rem; }
-    .track { order: 2; width: 100%; height: .85rem; background: var(--track); }
-    .fill { display: block; height: 100%; background: var(--muted); }
-    .fill.accent { background: var(--accent); }
-    .val { font-weight: 600; }
+    .compare-controls { flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .modes {
+      display: flex;
+      padding: .2rem;
+      background: var(--wash);
+      border-radius: 2rem;
+    }
+    .modes button {
+      padding: .5rem 1.15rem;
+      min-height: 44px;
+      border-radius: inherit;
+      font-weight: 550;
+    }
+    .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .modes button:focus-visible { outline-color: var(--ink); }
+    .modes button:hover, .sample:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .sample { display: flex; position: relative; align-items: center; }
+    .sample select {
+      appearance: none;
+      padding: .5rem 1.55rem .5rem .3rem;
+      min-height: 44px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      font-weight: 550;
+      text-align: right;
+    }
+    .sample svg { position: absolute; right: 0; width: 1.1em; pointer-events: none; }
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.45rem, 2cqw, 1rem);
+      text-align: center;
+    }
+    .columns li {
+      display: grid;
+      grid-template-rows: clamp(10rem, 43cqw, 15rem) auto;
+      gap: .6rem;
+      line-height: 1.25;
+      font-weight: 550;
+      text-wrap: balance;
+    }
+    .column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      grid-row: 1;
+      padding-bottom: clamp(.7rem, 2.6cqw, 1rem);
+      isolation: isolate;
+      color: var(--print);
+    }
+    .column::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--field);
+      transform: scaleY(var(--level));
+      transform-origin: bottom;
+    }
+    .reference .column { color: var(--paper); }
+    .reference .column::before { background: var(--ink); }
+    .column strong {
+      font-size: clamp(1.75rem, 9.5cqw, 4rem);
+      letter-spacing: -.04em;
+      font-weight: 550;
+      line-height: 1;
+    }
+    .column:has(small:not([hidden])) strong { font-size: clamp(1.75rem, 8cqw, 3.35rem); }
+    .column small { font-size: .875rem; margin-top: .2em; line-height: 1; }
+    .comparison figcaption { margin-top: 1.5rem; max-width: 46ch; font-size: var(--body); }
+    .comparison mark { white-space: nowrap; font-weight: 600; }
+    .scores {
+      display: grid;
+      gap: 1rem;
+    }
+    .scores li {
+      display: grid;
+      grid-template-columns: 6.5em minmax(0, 1fr) 2.6em;
+      gap: .8rem;
+      align-items: center;
+    }
+    .track { height: 1.25rem; background: var(--track); }
+    .fill { display: block; height: 100%; background: var(--muted); transform-origin: left; }
+    .fill.accent { background: var(--field); }
+    .val { font-weight: 600; text-align: right; }
+    @container (max-width: 23rem) {
+      .modes button { padding-inline: .85rem; }
+      .columns li { font-size: .9375rem; }
+    }
+    @container (max-width: 20rem) {
+      .compare-controls { flex-direction: column; align-items: stretch; gap: .25rem; margin-bottom: 1rem; }
+      .modes button { flex: 1; }
+      .sample { align-self: flex-end; }
+      .compare-controls > span { padding-block: .625rem; text-align: right; }
+      .columns li { font-size: .875rem; }
+    }
+    @container (max-width: 17rem) {
+      .scores li { grid-template-columns: 1fr auto; gap: .3rem; }
+      .track { grid-area: 2 / 1 / 3 / -1; }
+    }
     .more { margin-top: 1.5rem; }
     details {
       font-size: var(--small);
@@ -273,7 +369,6 @@
     details details[open] { margin-bottom: 1.5rem; }
     details p { max-width: 62ch; }
     details table + p { margin-top: 1.5rem; }
-    details summary:focus-visible { outline-color: var(--accent); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -378,7 +473,6 @@
       .intro p + p { margin-top: .8rem; }
       .action { margin-top: 1.2rem; }
       .reading { scroll-margin-top: -1rem; }
-      .measure { max-width: 100%; }
       footer { padding: 3rem calc(var(--edge) + var(--padding)) 1.5rem; }
       .mail { font-size: min(10vw, 4rem); }
     }
@@ -410,6 +504,12 @@
       .plate { position: static; }
     }
     @media (forced-colors: active) {
+      ::selection { background-color: Highlight; color: HighlightText; }
+      .modes button[aria-pressed="true"] { outline: 2px solid Highlight; }
+      .column { forced-color-adjust: none; color: HighlightText; }
+      .column::before { background: Highlight; }
+      .reference .column { color: Canvas; }
+      .reference .column::before { background: CanvasText; }
       .pieces span, .action, summary, .track { border: 2px solid CanvasText; }
       .fill { forced-color-adjust: none; background: CanvasText; }
       .fill.accent { background: Highlight; }
@@ -425,7 +525,7 @@
         from { transform: scale(1.05); }
         to { transform: scale(1); }
       }
-      .intro h1, .intro p, .action, .plate figcaption, .parts, .arrive {
+      .intro h1, .intro p, .action, .plate figcaption, .parts, .arrive:not(.columns, .scores) {
         animation: arrive .56s var(--ease) backwards;
       }
       .intro .claim, .parts:first-of-type, .arrive:nth-child(2) { animation-delay: 70ms; }
@@ -433,7 +533,12 @@
       .action, .arrive:nth-child(4), .arrive.more { animation-delay: 210ms; }
       .images { animation: settle 1.4s var(--ease); }
       .images img { transition: opacity .55s ease-in-out; }
-      .bars.arrive .fill { animation: grow .7s var(--ease) .2s backwards; transform-origin: left; }
+      .columns li:nth-child(2), .scores li:nth-child(2) { --delay: 65ms; }
+      .columns li:nth-child(3), .scores li:nth-child(3) { --delay: 130ms; }
+      .column::before { transition: transform .48s var(--ease); }
+      .columns.arrive .column::before { animation: lift .68s var(--ease) var(--delay, 0ms) backwards; }
+      .scores.arrive .fill { animation: grow .68s var(--ease) var(--delay, 0ms) backwards; }
+      @keyframes lift { from { transform: scaleY(.42); } }
       @keyframes grow { from { transform: scaleX(0); } }
       a, button, summary, .action svg, .switch svg { transition: transform .18s var(--ease); }
       .action:hover svg { transform: translateY(3px); }
@@ -484,7 +589,7 @@
       <div>
         <p class="claim">Same text, <br>fewer pieces.</p>
         <p>AI reads text in small pieces called <strong>tokens</strong>. VYPR groups letters into bigger pieces, so the same number of tokens can hold more text.</p>
-        <a class="action" href="#results">See the results
+        <a class="action" href="#results">Compare results
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
         </a>
       </div>
@@ -493,27 +598,48 @@
     <section class="reading" id="results" aria-labelledby="test-title">
       <div class="measure">
         <h2 id="test-title">VYPR in numbers</h2>
-        <p>I tested two versions of VYPR on 37,417 documents. Where another tool needed 100 pieces, the larger version of VYPR needed about <strong>75</strong>.</p>
-        <ul class="bars" aria-label="Approximate number of pieces for the same text">
-          <li>Comparison tool <span class="val">100</span>
-            <span class="track" aria-hidden="true"><span class="fill"></span></span>
-          </li>
-          <li>VYPR (larger version) <span class="val">75</span>
-            <span class="track" aria-hidden="true"><span class="fill accent" style="width: 75%"></span></span>
-          </li>
-        </ul>
-        <p>Both versions put every document back together exactly. I still need to test whether this helps AI give better answers.</p>
+        <p>I tested two versions of VYPR on 37,417 documents. Both put every document back together exactly.</p>
+        <figure class="comparison" aria-label="Compare the two versions of VYPR">
+          <div class="compare-controls" hidden>
+            <div class="modes" role="group" aria-label="What to compare">
+              <button type="button" aria-pressed="true" aria-controls="comparison-chart" value="pieces">Pieces</button>
+              <button type="button" aria-pressed="false" aria-controls="comparison-chart" value="speed">Speed</button>
+            </div>
+            <label class="sample">
+              <select aria-label="Language or format" aria-controls="comparison-chart">
+                <option value="All">All documents</option>
+              </select>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg>
+            </label>
+            <span hidden>All documents</span>
+          </div>
+          <ul id="comparison-chart" class="columns" aria-label="Approximate pieces for every 100 used by the other tool">
+            <li class="reference">
+              <span>Other tool</span>
+              <span class="column" style="--level: 1"><strong>100</strong><small hidden>MB/s</small></span>
+            </li>
+            <li>
+              <span>VYPR Small</span>
+              <span class="column" style="--level: .814"><strong>81</strong><small hidden>MB/s</small></span>
+            </li>
+            <li>
+              <span>VYPR Large</span>
+              <span class="column" style="--level: .749"><strong>75</strong><small hidden>MB/s</small></span>
+            </li>
+          </ul>
+          <figcaption aria-live="polite" aria-atomic="true">For every 100 pieces the other tool used, VYPR Large needed about 75. That’s <mark>25.1% fewer</mark>.</figcaption>
+        </figure>
       </div>
 
       <details class="more" id="data">
         <summary>Test data and method</summary>
-        <p>In my development test on <time datetime="2026-12-15">15 December 2026</time>, the larger version (VYPR 200k) used 25.1% fewer tokens overall than the comparison tool (o200k_base).</p>
-        <p>The word examples illustrate how tokens work. The numbers come from the full set of documents.</p>
+        <p>In my development test on <time datetime="2026-12-15">15 December 2026</time>, I compared VYPR Small (100k) and VYPR Large (200k) with o200k_base via fastokens. The word examples illustrate the idea. The charts use measurements from the documents.</p>
+        <p>Piece counts vary by language. Speed shows the first pass over all documents, rounded to the nearest megabyte per second. I still need to test whether fewer pieces help AI give better answers.</p>
         <details>
           <summary>VYPR 100k and 200k</summary>
           <p>VYPR comes in two sizes. The smaller version knows 100,000 different pieces and the larger one knows 200,000. Both can rebuild every document in this test exactly.</p>
           <p>On the full sample, 100k split the text faster. The 200k version used 105,627 fewer tokens than 100k (7.94%).</p>
-          <table class="wide compare">
+          <table class="wide compare" id="overall-results">
             <caption>Same 37,417 documents across seven languages, source code, JSON and Markdown. Median first pass after warmup, one CPU thread on Apple M4. Fewer tokens and higher MB/s are better.</caption>
             <thead>
               <tr>
@@ -595,7 +721,7 @@
           <summary>Token counts by language and format</summary>
           <p>On 611 Italian documents, the same text took 25,097 tokens with o200k_base, 20,849 with VYPR 100k and 18,850 with VYPR 200k.</p>
           <p>At 100k, the reduction against o200k_base runs from 4.5% on German to 31.2% on JSON. At 200k, it runs from 13.3% on German to 35.5% on Japanese.</p>
-          <table class="wide">
+          <table class="wide" id="piece-counts">
             <caption>Transfer sample. The ten groups sum to All. The percentage is fewer tokens than o200k_base on the same text, rounded from the exact counts.</caption>
             <thead>
               <tr>
@@ -2112,27 +2238,27 @@
         <h2 id="atom-title">Atom</h2>
         <p>How would you finish “A butterfly lands on a …”? You might guess “flower.” Atom is an AI model I built to predict what comes next.</p>
         <p>Most models learn by making small corrections over and over. I built Atom to calculate its settings directly.</p>
-        <p>I tested Atom on eight articles. The two other models I tried made better predictions.</p>
+        <p>I compared Atom with two other models on eight articles. <strong>Lower scores mean better predictions.</strong></p>
+        <ul class="scores" aria-label="Prediction scores in bits per byte, lower is better">
+          <li>
+            <span>Atom</span>
+            <span class="track" aria-hidden="true"><span class="fill accent" style="width:100%"></span></span>
+            <span class="val">1.88</span>
+          </li>
+          <li>
+            <span>Pythia-14M</span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:78.7234%"></span></span>
+            <span class="val">1.48</span>
+          </li>
+          <li>
+            <span>Pythia-70M</span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:65.4255%"></span></span>
+            <span class="val">1.23</span>
+          </li>
+        </ul>
         <details class="more">
-          <summary>Atom’s test scores</summary>
-          <p>A lower score means better predictions. I measured bits per byte on the first eight articles of the WikiText-103 test set (156,002 bytes).</p>
-          <ul class="scores">
-            <li>
-              <span class="name">Atom</span>
-              <span class="track" aria-hidden="true"><span class="fill accent" style="width:100%"></span></span>
-              <span class="val">1.88</span>
-            </li>
-            <li>
-              <span class="name">Pythia-14M</span>
-              <span class="track" aria-hidden="true"><span class="fill" style="width:78.7234%"></span></span>
-              <span class="val">1.48</span>
-            </li>
-            <li>
-              <span class="name">Pythia-70M</span>
-              <span class="track" aria-hidden="true"><span class="fill" style="width:65.4255%"></span></span>
-              <span class="val">1.23</span>
-            </li>
-          </ul>
+          <summary>How I tested Atom</summary>
+          <p>I measured bits per byte on the first eight articles of the WikiText-103 test set (156,002 bytes). Both Pythia models made better predictions than Atom on this sample.</p>
           <p>Atom computes its weights directly. The usual method of adjusting them through repeated small corrections is called gradient descent.</p>
         </details>
       </div>
@@ -2141,7 +2267,7 @@
 
   <footer id="contact" aria-label="Contact">
     <p>Questions about VYPR or Atom?</p>
-    <a class="mail" href="mailto:natanmuc07@gmail.com">natanmuc07@<span>gmail.com</span></a>
+    <a class="mail" href="mailto:n3itanz@gmail.com">n3itanz@<span>gmail.com</span></a>
     <div class="foot">
       <span id="updated"></span>
       <a href="#top">Back to top</a>
@@ -2174,16 +2300,76 @@
       next.hidden = false;
     })();
 
+    // Reuse the exact measurements in the tables. Round only the displayed values.
+    (() => {
+      const controls = document.querySelector(".compare-controls");
+      const modes = controls.querySelectorAll("button");
+      const sample = controls.querySelector("select");
+      const chart = document.getElementById("comparison-chart");
+      const columns = chart.querySelectorAll(".column");
+      const caption = document.querySelector(".comparison figcaption");
+      const counts = new Map();
+      const readNumber = el => parseFloat(el.textContent.replaceAll(",", ""));
+
+      for (const row of document.querySelectorAll("#piece-counts tbody tr")) {
+        const name = row.cells[0].textContent;
+        const values = Array.from(row.querySelectorAll(".figure"), readNumber);
+        counts.set(name, values.slice(1)); // Skip the document count.
+        if (name !== "All") sample.add(new Option(name));
+      }
+
+      // Only the overall speed table uses the same reference tool as the counts.
+      const [small, large, reference] = Array.from(
+        document.querySelectorAll("#overall-results tbody td:last-child .figure"), readNumber
+      );
+      const speeds = [reference, small, large];
+
+      function compare(mode) {
+        const speed = mode === "speed";
+        modes.forEach(button => button.setAttribute("aria-pressed", String(button.value === mode)));
+        sample.parentElement.hidden = speed;
+        controls.querySelector(":scope > span").hidden = !speed;
+
+        const values = speed ? speeds : counts.get(sample.value);
+        const largest = Math.max(...values);
+        chart.setAttribute("aria-label", speed
+          ? "Megabytes of text split per second, higher is faster"
+          : "Approximate pieces for every 100 used by the other tool");
+        columns.forEach((column, i) => {
+          column.style.setProperty("--level", values[i] / largest);
+          column.querySelector("strong").textContent = Math.round(speed ? values[i] : 100 * values[i] / values[0]);
+          column.querySelector("small").hidden = !speed;
+        });
+
+        const highlight = document.createElement("mark");
+        if (speed) {
+          highlight.textContent = (small / reference).toFixed(2) + " times";
+          caption.replaceChildren("VYPR Small split ", highlight, " as much text per second as the other tool. MB/s means megabytes per second.");
+        } else {
+          const ratio = values[2] / values[0];
+          highlight.textContent = ((1 - ratio) * 100).toFixed(1) + "% fewer";
+          caption.replaceChildren("For every 100 pieces the other tool used, VYPR Large needed about ",
+            String(Math.round(100 * ratio)), ". That’s ", highlight, ".");
+        }
+      }
+
+      modes.forEach(button => button.addEventListener("click", () => compare(button.value)));
+      sample.addEventListener("change", () => compare("pieces"));
+      compare("pieces");
+      controls.hidden = false;
+    })();
+
     if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       const entrances = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
+          if (entry.intersectionRatio < .2) continue;
           entry.target.classList.add("arrive");
           entrances.unobserve(entry.target);
         }
-      }, { rootMargin: "0px 0px 40px" });
+      }, { threshold: .2 });
 
-      document.querySelectorAll(".measure > *, #data, footer > *").forEach(el => entrances.observe(el));
+      document.querySelectorAll(".measure > :is(h2, p), .columns, .scores, .more > summary, footer > *")
+        .forEach(el => entrances.observe(el));
     }
 
   </script>
