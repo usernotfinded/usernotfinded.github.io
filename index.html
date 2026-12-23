@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natan Mucelli — independent AI researcher</title>
+  <meta name="description" content="I’m Natan Mucelli, an independent AI researcher in Italy. I want to change how AI gets built.">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://usernotfinded.github.io/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css?v=20261223k">
+  <script src="assets/site.js?v=20261223k" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#vypr">Skip to my projects</a>
+
+  <header class="hero">
+    <nav aria-label="Main">
+      <a href="#vypr">VYPR</a>
+      <a href="#soon">Coming soon</a>
+      <a href="#updates">Updates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-plate">
+      <div class="hero-art" role="img" aria-label="Halftone illustration of a butterfly rising out of the screen of a 13-inch MacBook Air">
+        <img class="laptop" src="assets/macbook-air.webp" width="1200" height="1040" alt="" fetchpriority="high">
+        <span class="butterfly">
+          <span class="wing"><img src="assets/butterfly.webp" width="1200" height="880" alt=""></span>
+          <span class="wing"><img src="assets/butterfly.webp" width="1200" height="880" alt=""></span>
+          <img class="body" src="assets/butterfly.webp" width="1200" height="880" alt="">
+        </span>
+      </div>
+    </div>
+
+    <h1>
+      <span class="sr-only">Natan Mucelli</span>
+      <!-- The width is fixed by textLength, so the name meets both margins in any system font. -->
+      <svg class="wordmark one-line developing" viewBox="0 0 1000 140" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="crossing" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0"><stop offset=".53" class="on-paper"/><stop offset=".53" class="on-plate"/></linearGradient></defs>
+        <g fill="url(#crossing)"><text x="-12" y="138" font-size="189" textLength="1020.9" lengthAdjust="spacingAndGlyphs">Natan Mucell<tspan letter-spacing="0">i</tspan></text></g>
+      </svg>
+      <svg class="wordmark two-lines developing" viewBox="0 0 1000 584" aria-hidden="true" focusable="false">
+        <text x="-23.1" y="262" font-size="364.5" textLength="887.6" lengthAdjust="spacingAndGlyphs">Nata<tspan letter-spacing="0">n</tspan></text>
+        <text x="-23.1" y="579" font-size="364.5" textLength="1040.4" lengthAdjust="spacingAndGlyphs">Mucell<tspan letter-spacing="0">i</tspan></text>
+      </svg>
+    </h1>
+
+    <div class="hero-text">
+      <p class="claim">I want to change <br>how AI gets built.</p>
+      <p>I’m an independent AI researcher in Italy. <br class="wide">I’m building the most powerful tokenizer on the planet <span class="whole">and <span class="censored"><span class="sr-only">a project I can’t name yet</span></span>.</span></p>
+      <a class="action" href="#vypr">See what I’m building
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="vypr" aria-labelledby="vypr-title">
+      <figure class="plate" aria-label="VYPR tokenizer example showing two ways to split a word">
+        <figcaption>
+          One word, two ways
+          <button type="button" class="switch" hidden aria-controls="example">
+            Next word
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 17-4l1 2m0-6v6h-6m6 2a9 9 0 0 1-17 4l-1-2m0 6v-6h6"/></svg>
+          </button>
+        </figcaption>
+        <div class="images" aria-hidden="true">
+          <img class="current" src="assets/butterfly.webp" alt="" loading="lazy" width="1200" height="880" data-parts="but ter fly" data-join="2">
+          <img src="assets/sunflower.webp" alt="" loading="lazy" width="1200" height="880" data-parts="sun flow er" data-join="1">
+          <img src="assets/seashell.webp" alt="" loading="lazy" width="1200" height="880" data-parts="sea sh ell" data-join="1">
+          <img src="assets/snowflake.webp" alt="" loading="lazy" width="1200" height="880" data-parts="snow fl ake" data-join="1">
+        </div>
+        <div id="example" aria-live="polite" aria-atomic="true">
+          <span class="sr-only">Example for the word butterfly.</span>
+          <div class="parts"><div class="pieces"><span>but</span> <span>ter</span> <span>fly</span></div><span>3 pieces</span></div>
+          <div class="parts"><div class="pieces"><span>butter</span> <span>fly</span></div><span>2 pieces</span></div>
+        </div>
+      </figure>
+
+      <div class="intro">
+        <h2 id="vypr-title">
+          <span class="sr-only">VYPR</span>
+          <svg class="wordmark open" viewBox="0 0 1000 286" aria-hidden="true" focusable="false"><text x="-5.2" y="285" font-size="403.4" textLength="1012.9" lengthAdjust="spacingAndGlyphs">VYP<tspan letter-spacing="0">R</tspan></text></svg>
+        </h2>
+        <div>
+          <p class="claim">Fewer pieces. <br>More speed.</p>
+          <p>VYPR is a <strong>tokenizer</strong>. It splits text into the pieces an AI model reads, called tokens.</p>
+          <p>AI pays for every token in memory, time and energy. So I’m cutting them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="board" aria-labelledby="pitch">
+      <h3 id="pitch">
+        <span class="sr-only">Soon, the most powerful tokenizer on the planet.</span>
+        <svg class="wordmark dots" viewBox="0 0 1000 205" aria-hidden="true" focusable="false"><text x="-3.7" y="75.2" font-size="107.7" textLength="1006.3" lengthAdjust="spacingAndGlyphs">Soon, the most powerfu<tspan letter-spacing="0">l</tspan></text><text x="-1.7" y="181.3" font-size="107.7" textLength="971.4" lengthAdjust="spacingAndGlyphs">tokenizer on the planet<tspan letter-spacing="0">.</tspan></text></svg>
+        <a class="ref" href="#note-1" aria-label="Note 1">1</a>
+      </h3>
+      <div class="charts">
+        <figure id="pieces">
+          <figcaption>
+            <p aria-live="polite" aria-atomic="true">
+              <strong>42.52%</strong>
+              <span class="say">fewer tokens than <span class="whole">GPT-5’s</span> <span class="whole">tokenizer.<a class="ref" href="#note-2" aria-label="Note 2">2</a></span></span>
+              <span class="plain">A million VYPR tokens hold what takes <span class="whole">GPT-5</span> <span class="live">1.74 million</span>.</span>
+            </p>
+          </figcaption>
+          <ul class="columns">
+            <li class="other" style="--rows:10"><div class="pile"><strong>100</strong><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0.8 90.8h8.4v8.4h-8.4zM10.8 90.8h8.4v8.4h-8.4zM20.8 90.8h8.4v8.4h-8.4zM30.8 90.8h8.4v8.4h-8.4zM40.8 90.8h8.4v8.4h-8.4zM50.8 90.8h8.4v8.4h-8.4zM60.8 90.8h8.4v8.4h-8.4zM70.8 90.8h8.4v8.4h-8.4zM80.8 90.8h8.4v8.4h-8.4zM90.8 90.8h8.4v8.4h-8.4zM0.8 80.8h8.4v8.4h-8.4zM10.8 80.8h8.4v8.4h-8.4zM20.8 80.8h8.4v8.4h-8.4zM30.8 80.8h8.4v8.4h-8.4zM40.8 80.8h8.4v8.4h-8.4zM50.8 80.8h8.4v8.4h-8.4zM60.8 80.8h8.4v8.4h-8.4zM70.8 80.8h8.4v8.4h-8.4zM80.8 80.8h8.4v8.4h-8.4zM90.8 80.8h8.4v8.4h-8.4zM0.8 70.8h8.4v8.4h-8.4zM10.8 70.8h8.4v8.4h-8.4zM20.8 70.8h8.4v8.4h-8.4zM30.8 70.8h8.4v8.4h-8.4zM40.8 70.8h8.4v8.4h-8.4zM50.8 70.8h8.4v8.4h-8.4zM60.8 70.8h8.4v8.4h-8.4zM70.8 70.8h8.4v8.4h-8.4zM80.8 70.8h8.4v8.4h-8.4zM90.8 70.8h8.4v8.4h-8.4zM0.8 60.8h8.4v8.4h-8.4zM10.8 60.8h8.4v8.4h-8.4zM20.8 60.8h8.4v8.4h-8.4zM30.8 60.8h8.4v8.4h-8.4zM40.8 60.8h8.4v8.4h-8.4zM50.8 60.8h8.4v8.4h-8.4zM60.8 60.8h8.4v8.4h-8.4zM70.8 60.8h8.4v8.4h-8.4zM80.8 60.8h8.4v8.4h-8.4zM90.8 60.8h8.4v8.4h-8.4zM0.8 50.8h8.4v8.4h-8.4zM10.8 50.8h8.4v8.4h-8.4zM20.8 50.8h8.4v8.4h-8.4zM30.8 50.8h8.4v8.4h-8.4zM40.8 50.8h8.4v8.4h-8.4zM50.8 50.8h8.4v8.4h-8.4zM60.8 50.8h8.4v8.4h-8.4zM70.8 50.8h8.4v8.4h-8.4zM80.8 50.8h8.4v8.4h-8.4zM90.8 50.8h8.4v8.4h-8.4zM0.8 40.8h8.4v8.4h-8.4zM10.8 40.8h8.4v8.4h-8.4zM20.8 40.8h8.4v8.4h-8.4zM30.8 40.8h8.4v8.4h-8.4zM40.8 40.8h8.4v8.4h-8.4zM50.8 40.8h8.4v8.4h-8.4zM60.8 40.8h8.4v8.4h-8.4zM70.8 40.8h8.4v8.4h-8.4zM80.8 40.8h8.4v8.4h-8.4zM90.8 40.8h8.4v8.4h-8.4zM0.8 30.8h8.4v8.4h-8.4zM10.8 30.8h8.4v8.4h-8.4zM20.8 30.8h8.4v8.4h-8.4zM30.8 30.8h8.4v8.4h-8.4zM40.8 30.8h8.4v8.4h-8.4zM50.8 30.8h8.4v8.4h-8.4zM60.8 30.8h8.4v8.4h-8.4zM70.8 30.8h8.4v8.4h-8.4zM80.8 30.8h8.4v8.4h-8.4zM90.8 30.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM0.8 0.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4z"/></svg></div><span>GPT-5</span></li>
+            <li style="--rows:6"><div class="pile"><strong>57</strong><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0.8 90.8h8.4v8.4h-8.4zM10.8 90.8h8.4v8.4h-8.4zM20.8 90.8h8.4v8.4h-8.4zM30.8 90.8h8.4v8.4h-8.4zM40.8 90.8h8.4v8.4h-8.4zM50.8 90.8h8.4v8.4h-8.4zM60.8 90.8h8.4v8.4h-8.4zM70.8 90.8h8.4v8.4h-8.4zM80.8 90.8h8.4v8.4h-8.4zM90.8 90.8h8.4v8.4h-8.4zM0.8 80.8h8.4v8.4h-8.4zM10.8 80.8h8.4v8.4h-8.4zM20.8 80.8h8.4v8.4h-8.4zM30.8 80.8h8.4v8.4h-8.4zM40.8 80.8h8.4v8.4h-8.4zM50.8 80.8h8.4v8.4h-8.4zM60.8 80.8h8.4v8.4h-8.4zM70.8 80.8h8.4v8.4h-8.4zM80.8 80.8h8.4v8.4h-8.4zM90.8 80.8h8.4v8.4h-8.4zM0.8 70.8h8.4v8.4h-8.4zM10.8 70.8h8.4v8.4h-8.4zM20.8 70.8h8.4v8.4h-8.4zM30.8 70.8h8.4v8.4h-8.4zM40.8 70.8h8.4v8.4h-8.4zM50.8 70.8h8.4v8.4h-8.4zM60.8 70.8h8.4v8.4h-8.4zM70.8 70.8h8.4v8.4h-8.4zM80.8 70.8h8.4v8.4h-8.4zM90.8 70.8h8.4v8.4h-8.4zM0.8 60.8h8.4v8.4h-8.4zM10.8 60.8h8.4v8.4h-8.4zM20.8 60.8h8.4v8.4h-8.4zM30.8 60.8h8.4v8.4h-8.4zM40.8 60.8h8.4v8.4h-8.4zM50.8 60.8h8.4v8.4h-8.4zM60.8 60.8h8.4v8.4h-8.4zM70.8 60.8h8.4v8.4h-8.4zM80.8 60.8h8.4v8.4h-8.4zM90.8 60.8h8.4v8.4h-8.4zM0.8 50.8h8.4v8.4h-8.4zM10.8 50.8h8.4v8.4h-8.4zM20.8 50.8h8.4v8.4h-8.4zM30.8 50.8h8.4v8.4h-8.4zM40.8 50.8h8.4v8.4h-8.4zM50.8 50.8h8.4v8.4h-8.4zM60.8 50.8h8.4v8.4h-8.4zM70.8 50.8h8.4v8.4h-8.4zM80.8 50.8h8.4v8.4h-8.4zM90.8 50.8h8.4v8.4h-8.4zM0.8 40.8h8.4v8.4h-8.4zM10.8 40.8h8.4v8.4h-8.4zM20.8 40.8h8.4v8.4h-8.4zM30.8 40.8h8.4v8.4h-8.4zM40.8 40.8h8.4v8.4h-8.4zM50.8 40.8h8.4v8.4h-8.4zM60.8 40.8h8.4v8.4h-8.4z"/></svg></div><span>VYPR</span></li>
+          </ul>
+          <p class="unit">Tokens for the same text.</p>
+        </figure>
+        <figure id="speed">
+          <figcaption>
+            <p aria-live="polite" aria-atomic="true">
+              <strong>2.75×</strong>
+              <span class="say">the speed of the fastest other <span class="whole">tool.<a class="ref" href="#note-3" aria-label="Note 3">3</a></span></span>
+              <span class="plain"><span class="live">459.90 MB/s</span>, on one CPU thread. That’s about <span class="live">230,000</span> pages a second.</span>
+            </p>
+          </figcaption>
+          <ul class="columns">
+            <li class="other" style="--rows:2"><div class="pile"><strong>167</strong><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0.8 90.8h8.4v8.4h-8.4zM10.8 90.8h8.4v8.4h-8.4zM20.8 90.8h8.4v8.4h-8.4zM30.8 90.8h8.4v8.4h-8.4zM40.8 90.8h8.4v8.4h-8.4zM50.8 90.8h8.4v8.4h-8.4zM60.8 90.8h8.4v8.4h-8.4zM70.8 90.8h8.4v8.4h-8.4zM80.8 90.8h8.4v8.4h-8.4zM90.8 90.8h8.4v8.4h-8.4zM0.8 80.8h8.4v8.4h-8.4zM10.8 80.8h8.4v8.4h-8.4zM20.8 80.8h8.4v8.4h-8.4zM30.8 80.8h8.4v8.4h-8.4zM40.8 80.8h8.4v8.4h-8.4zM50.8 80.8h8.4v8.4h-8.4zM60.8 80.8h8.4v8.4h-8.4z"/></svg></div><span>Fastest other tool</span></li>
+            <li style="--rows:5"><div class="pile"><strong>460</strong><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0.8 90.8h8.4v8.4h-8.4zM10.8 90.8h8.4v8.4h-8.4zM20.8 90.8h8.4v8.4h-8.4zM30.8 90.8h8.4v8.4h-8.4zM40.8 90.8h8.4v8.4h-8.4zM50.8 90.8h8.4v8.4h-8.4zM60.8 90.8h8.4v8.4h-8.4zM70.8 90.8h8.4v8.4h-8.4zM80.8 90.8h8.4v8.4h-8.4zM90.8 90.8h8.4v8.4h-8.4zM0.8 80.8h8.4v8.4h-8.4zM10.8 80.8h8.4v8.4h-8.4zM20.8 80.8h8.4v8.4h-8.4zM30.8 80.8h8.4v8.4h-8.4zM40.8 80.8h8.4v8.4h-8.4zM50.8 80.8h8.4v8.4h-8.4zM60.8 80.8h8.4v8.4h-8.4zM70.8 80.8h8.4v8.4h-8.4zM80.8 80.8h8.4v8.4h-8.4zM90.8 80.8h8.4v8.4h-8.4zM0.8 70.8h8.4v8.4h-8.4zM10.8 70.8h8.4v8.4h-8.4zM20.8 70.8h8.4v8.4h-8.4zM30.8 70.8h8.4v8.4h-8.4zM40.8 70.8h8.4v8.4h-8.4zM50.8 70.8h8.4v8.4h-8.4zM60.8 70.8h8.4v8.4h-8.4zM70.8 70.8h8.4v8.4h-8.4zM80.8 70.8h8.4v8.4h-8.4zM90.8 70.8h8.4v8.4h-8.4zM0.8 60.8h8.4v8.4h-8.4zM10.8 60.8h8.4v8.4h-8.4zM20.8 60.8h8.4v8.4h-8.4zM30.8 60.8h8.4v8.4h-8.4zM40.8 60.8h8.4v8.4h-8.4zM50.8 60.8h8.4v8.4h-8.4zM60.8 60.8h8.4v8.4h-8.4zM70.8 60.8h8.4v8.4h-8.4zM80.8 60.8h8.4v8.4h-8.4zM90.8 60.8h8.4v8.4h-8.4zM0.8 50.8h8.4v8.4h-8.4zM10.8 50.8h8.4v8.4h-8.4zM20.8 50.8h8.4v8.4h-8.4zM30.8 50.8h8.4v8.4h-8.4zM40.8 50.8h8.4v8.4h-8.4zM50.8 50.8h8.4v8.4h-8.4z"/></svg></div><span>VYPR</span></li>
+          </ul>
+          <p class="unit">Text read, in MB/s.</p>
+        </figure>
+      </div>
+      <fieldset class="groups">
+        <legend>Pick a language or format</legend>
+        <p class="heads" aria-hidden="true"><span>Fewer tokens</span><span>Speed, MB/s</span><span>vs best other</span></p>
+        <label><input type="radio" name="group" value="All" checked disabled><span>All documents</span><span class="bar"><i style="--bar:0.5002"></i><b>42.52%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4553;--mark:0.1656"></i><b>459.90<span class="sr-only"> MB/s, </span></b></span><span>2.75×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Italian" disabled><span>Italian</span><span class="bar"><i style="--bar:0.2786"></i><b>23.68%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4779;--mark:0.1941"></i><b>482.65<span class="sr-only"> MB/s, </span></b></span><span>2.46×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="English" disabled><span>English</span><span class="bar"><i style="--bar:0.2969"></i><b>25.24%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.3879;--mark:0.2796"></i><b>391.77<span class="sr-only"> MB/s, </span></b></span><span>1.39×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Chinese" disabled><span>Chinese</span><span class="bar"><i style="--bar:0.4398"></i><b>37.38%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4172;--mark:0.1595"></i><b>421.37<span class="sr-only"> MB/s, </span></b></span><span>2.61×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Japanese" disabled><span>Japanese</span><span class="bar"><i style="--bar:0.4839"></i><b>41.13%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4885;--mark:0.1518"></i><b>493.42<span class="sr-only"> MB/s, </span></b></span><span>3.22×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Korean" disabled><span>Korean</span><span class="bar"><i style="--bar:0.4414"></i><b>37.52%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4599;--mark:0.0840"></i><b>464.50<span class="sr-only"> MB/s, </span></b></span><span>5.47×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="German" disabled><span>German</span><span class="bar"><i style="--bar:0.1360"></i><b>11.56%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.3960;--mark:0.0992"></i><b>399.92<span class="sr-only"> MB/s, </span></b></span><span>3.99×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Spanish" disabled><span>Spanish</span><span class="bar"><i style="--bar:0.2573"></i><b>21.87%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4499;--mark:0.1489"></i><b>454.39<span class="sr-only"> MB/s, </span></b></span><span>3.02×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Code" disabled><span>Code</span><span class="bar"><i style="--bar:0.6376"></i><b>54.20%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4521;--mark:0.5326"></i><b>456.67<span class="sr-only"> MB/s, </span></b></span><span>0.85×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="JSON" disabled><span>JSON</span><span class="bar"><i style="--bar:0.9765"></i><b>83.00%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.8519;--mark:0.9949"></i><b>860.40<span class="sr-only"> MB/s, </span></b></span><span>0.86×<span class="sr-only"> the fastest other tool</span></span></label>
+        <label><input type="radio" name="group" value="Markdown" disabled><span>Markdown</span><span class="bar"><i style="--bar:0.5860"></i><b>49.81%<span class="sr-only"> fewer tokens, </span></b></span><span class="bar race"><i style="--bar:0.4104;--mark:0.4599"></i><b>414.49<span class="sr-only"> MB/s, </span></b></span><span>0.89×<span class="sr-only"> the fastest other tool</span></span></label>
+        <p class="unit">The white line marks the fastest other tool.</p>
+      </fieldset>
+    </section>
+
+    <section class="stand" aria-labelledby="ranking-title">
+      <div>
+        <h3 id="ranking-title" class="claim">Everyone else <br>needs more.</h3>
+        <p>VYPR takes less than half the tokens of <span class="whole">GPT-4.<a class="ref" href="#note-2" aria-label="Note 2">2</a></span></p>
+      </div>
+      <div class="ranking">
+        <ul>
+          <li><span>GPT-4</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4zM190.8 0.8h8.4v8.4h-8.4zM190.8 10.8h8.4v8.4h-8.4zM190.8 20.8h8.4v8.4h-8.4zM200.8 0.8h8.4v8.4h-8.4zM200.8 10.8h8.4v8.4h-8.4zM200.8 20.8h8.4v8.4h-8.4zM210.8 0.8h8.4v8.4h-8.4zM210.8 10.8h8.4v8.4h-8.4zM210.8 20.8h8.4v8.4h-8.4zM220.8 0.8h8.4v8.4h-8.4zM220.8 10.8h8.4v8.4h-8.4zM220.8 20.8h8.4v8.4h-8.4zM230.8 0.8h8.4v8.4h-8.4zM230.8 10.8h8.4v8.4h-8.4zM230.8 20.8h8.4v8.4h-8.4zM240.8 0.8h8.4v8.4h-8.4zM240.8 10.8h8.4v8.4h-8.4zM240.8 20.8h8.4v8.4h-8.4zM250.8 0.8h8.4v8.4h-8.4zM250.8 10.8h8.4v8.4h-8.4zM250.8 20.8h8.4v8.4h-8.4zM260.8 0.8h8.4v8.4h-8.4zM260.8 10.8h8.4v8.4h-8.4zM260.8 20.8h8.4v8.4h-8.4zM270.8 0.8h8.4v8.4h-8.4zM270.8 10.8h8.4v8.4h-8.4zM270.8 20.8h8.4v8.4h-8.4zM280.8 0.8h8.4v8.4h-8.4zM280.8 10.8h8.4v8.4h-8.4zM280.8 20.8h8.4v8.4h-8.4zM290.8 0.8h8.4v8.4h-8.4zM290.8 10.8h8.4v8.4h-8.4zM290.8 20.8h8.4v8.4h-8.4zM300.8 0.8h8.4v8.4h-8.4zM300.8 10.8h8.4v8.4h-8.4zM300.8 20.8h8.4v8.4h-8.4zM310.8 0.8h8.4v8.4h-8.4zM310.8 10.8h8.4v8.4h-8.4zM310.8 20.8h8.4v8.4h-8.4zM320.8 0.8h8.4v8.4h-8.4zM320.8 10.8h8.4v8.4h-8.4zM320.8 20.8h8.4v8.4h-8.4zM330.8 0.8h8.4v8.4h-8.4zM330.8 10.8h8.4v8.4h-8.4zM330.8 20.8h8.4v8.4h-8.4zM340.8 0.8h8.4v8.4h-8.4zM340.8 10.8h8.4v8.4h-8.4zM340.8 20.8h8.4v8.4h-8.4zM350.8 0.8h8.4v8.4h-8.4zM350.8 10.8h8.4v8.4h-8.4zM350.8 20.8h8.4v8.4h-8.4zM360.8 0.8h8.4v8.4h-8.4zM360.8 10.8h8.4v8.4h-8.4zM360.8 20.8h8.4v8.4h-8.4zM370.8 0.8h8.4v8.4h-8.4zM370.8 10.8h8.4v8.4h-8.4zM370.8 20.8h8.4v8.4h-8.4zM380.8 0.8h8.4v8.4h-8.4zM380.8 10.8h8.4v8.4h-8.4zM380.8 20.8h8.4v8.4h-8.4zM390.8 0.8h8.4v8.4h-8.4zM390.8 10.8h8.4v8.4h-8.4z"/></svg><strong>119</strong></li>
+          <li><span>Gemma</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4zM190.8 0.8h8.4v8.4h-8.4zM190.8 10.8h8.4v8.4h-8.4zM190.8 20.8h8.4v8.4h-8.4zM200.8 0.8h8.4v8.4h-8.4zM200.8 10.8h8.4v8.4h-8.4zM200.8 20.8h8.4v8.4h-8.4zM210.8 0.8h8.4v8.4h-8.4zM210.8 10.8h8.4v8.4h-8.4zM210.8 20.8h8.4v8.4h-8.4zM220.8 0.8h8.4v8.4h-8.4zM220.8 10.8h8.4v8.4h-8.4zM220.8 20.8h8.4v8.4h-8.4zM230.8 0.8h8.4v8.4h-8.4zM230.8 10.8h8.4v8.4h-8.4zM230.8 20.8h8.4v8.4h-8.4zM240.8 0.8h8.4v8.4h-8.4zM240.8 10.8h8.4v8.4h-8.4zM240.8 20.8h8.4v8.4h-8.4zM250.8 0.8h8.4v8.4h-8.4zM250.8 10.8h8.4v8.4h-8.4zM250.8 20.8h8.4v8.4h-8.4zM260.8 0.8h8.4v8.4h-8.4zM260.8 10.8h8.4v8.4h-8.4zM260.8 20.8h8.4v8.4h-8.4zM270.8 0.8h8.4v8.4h-8.4zM270.8 10.8h8.4v8.4h-8.4zM270.8 20.8h8.4v8.4h-8.4zM280.8 0.8h8.4v8.4h-8.4zM280.8 10.8h8.4v8.4h-8.4zM280.8 20.8h8.4v8.4h-8.4zM290.8 0.8h8.4v8.4h-8.4zM290.8 10.8h8.4v8.4h-8.4zM290.8 20.8h8.4v8.4h-8.4zM300.8 0.8h8.4v8.4h-8.4zM300.8 10.8h8.4v8.4h-8.4zM300.8 20.8h8.4v8.4h-8.4zM310.8 0.8h8.4v8.4h-8.4zM310.8 10.8h8.4v8.4h-8.4zM310.8 20.8h8.4v8.4h-8.4zM320.8 0.8h8.4v8.4h-8.4zM320.8 10.8h8.4v8.4h-8.4zM320.8 20.8h8.4v8.4h-8.4zM330.8 0.8h8.4v8.4h-8.4zM330.8 10.8h8.4v8.4h-8.4zM330.8 20.8h8.4v8.4h-8.4zM340.8 0.8h8.4v8.4h-8.4zM340.8 10.8h8.4v8.4h-8.4z"/></svg><strong>104</strong></li>
+          <li><span>Llama 3</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4zM190.8 0.8h8.4v8.4h-8.4zM190.8 10.8h8.4v8.4h-8.4zM190.8 20.8h8.4v8.4h-8.4zM200.8 0.8h8.4v8.4h-8.4zM200.8 10.8h8.4v8.4h-8.4zM200.8 20.8h8.4v8.4h-8.4zM210.8 0.8h8.4v8.4h-8.4zM210.8 10.8h8.4v8.4h-8.4zM210.8 20.8h8.4v8.4h-8.4zM220.8 0.8h8.4v8.4h-8.4zM220.8 10.8h8.4v8.4h-8.4zM220.8 20.8h8.4v8.4h-8.4zM230.8 0.8h8.4v8.4h-8.4zM230.8 10.8h8.4v8.4h-8.4zM230.8 20.8h8.4v8.4h-8.4zM240.8 0.8h8.4v8.4h-8.4zM240.8 10.8h8.4v8.4h-8.4zM240.8 20.8h8.4v8.4h-8.4zM250.8 0.8h8.4v8.4h-8.4zM250.8 10.8h8.4v8.4h-8.4zM250.8 20.8h8.4v8.4h-8.4zM260.8 0.8h8.4v8.4h-8.4zM260.8 10.8h8.4v8.4h-8.4zM260.8 20.8h8.4v8.4h-8.4zM270.8 0.8h8.4v8.4h-8.4zM270.8 10.8h8.4v8.4h-8.4zM270.8 20.8h8.4v8.4h-8.4zM280.8 0.8h8.4v8.4h-8.4zM280.8 10.8h8.4v8.4h-8.4zM280.8 20.8h8.4v8.4h-8.4zM290.8 0.8h8.4v8.4h-8.4zM290.8 10.8h8.4v8.4h-8.4zM290.8 20.8h8.4v8.4h-8.4zM300.8 0.8h8.4v8.4h-8.4zM300.8 10.8h8.4v8.4h-8.4zM300.8 20.8h8.4v8.4h-8.4zM310.8 0.8h8.4v8.4h-8.4zM310.8 10.8h8.4v8.4h-8.4zM310.8 20.8h8.4v8.4h-8.4zM320.8 0.8h8.4v8.4h-8.4zM320.8 10.8h8.4v8.4h-8.4zM320.8 20.8h8.4v8.4h-8.4zM330.8 0.8h8.4v8.4h-8.4zM330.8 10.8h8.4v8.4h-8.4zM330.8 20.8h8.4v8.4h-8.4zM340.8 0.8h8.4v8.4h-8.4z"/></svg><strong>103</strong></li>
+          <li><span>GPT-5</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4zM190.8 0.8h8.4v8.4h-8.4zM190.8 10.8h8.4v8.4h-8.4zM190.8 20.8h8.4v8.4h-8.4zM200.8 0.8h8.4v8.4h-8.4zM200.8 10.8h8.4v8.4h-8.4zM200.8 20.8h8.4v8.4h-8.4zM210.8 0.8h8.4v8.4h-8.4zM210.8 10.8h8.4v8.4h-8.4zM210.8 20.8h8.4v8.4h-8.4zM220.8 0.8h8.4v8.4h-8.4zM220.8 10.8h8.4v8.4h-8.4zM220.8 20.8h8.4v8.4h-8.4zM230.8 0.8h8.4v8.4h-8.4zM230.8 10.8h8.4v8.4h-8.4zM230.8 20.8h8.4v8.4h-8.4zM240.8 0.8h8.4v8.4h-8.4zM240.8 10.8h8.4v8.4h-8.4zM240.8 20.8h8.4v8.4h-8.4zM250.8 0.8h8.4v8.4h-8.4zM250.8 10.8h8.4v8.4h-8.4zM250.8 20.8h8.4v8.4h-8.4zM260.8 0.8h8.4v8.4h-8.4zM260.8 10.8h8.4v8.4h-8.4zM260.8 20.8h8.4v8.4h-8.4zM270.8 0.8h8.4v8.4h-8.4zM270.8 10.8h8.4v8.4h-8.4zM270.8 20.8h8.4v8.4h-8.4zM280.8 0.8h8.4v8.4h-8.4zM280.8 10.8h8.4v8.4h-8.4zM280.8 20.8h8.4v8.4h-8.4zM290.8 0.8h8.4v8.4h-8.4zM290.8 10.8h8.4v8.4h-8.4zM290.8 20.8h8.4v8.4h-8.4zM300.8 0.8h8.4v8.4h-8.4zM300.8 10.8h8.4v8.4h-8.4zM300.8 20.8h8.4v8.4h-8.4zM310.8 0.8h8.4v8.4h-8.4zM310.8 10.8h8.4v8.4h-8.4zM310.8 20.8h8.4v8.4h-8.4zM320.8 0.8h8.4v8.4h-8.4zM320.8 10.8h8.4v8.4h-8.4zM320.8 20.8h8.4v8.4h-8.4zM330.8 0.8h8.4v8.4h-8.4z"/></svg><strong>100</strong></li>
+          <li><span>Command A+</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4zM190.8 0.8h8.4v8.4h-8.4zM190.8 10.8h8.4v8.4h-8.4zM190.8 20.8h8.4v8.4h-8.4zM200.8 0.8h8.4v8.4h-8.4zM200.8 10.8h8.4v8.4h-8.4zM200.8 20.8h8.4v8.4h-8.4zM210.8 0.8h8.4v8.4h-8.4zM210.8 10.8h8.4v8.4h-8.4zM210.8 20.8h8.4v8.4h-8.4zM220.8 0.8h8.4v8.4h-8.4zM220.8 10.8h8.4v8.4h-8.4zM220.8 20.8h8.4v8.4h-8.4zM230.8 0.8h8.4v8.4h-8.4zM230.8 10.8h8.4v8.4h-8.4zM230.8 20.8h8.4v8.4h-8.4zM240.8 0.8h8.4v8.4h-8.4zM240.8 10.8h8.4v8.4h-8.4zM240.8 20.8h8.4v8.4h-8.4zM250.8 0.8h8.4v8.4h-8.4zM250.8 10.8h8.4v8.4h-8.4zM250.8 20.8h8.4v8.4h-8.4zM260.8 0.8h8.4v8.4h-8.4zM260.8 10.8h8.4v8.4h-8.4zM260.8 20.8h8.4v8.4h-8.4zM270.8 0.8h8.4v8.4h-8.4zM270.8 10.8h8.4v8.4h-8.4zM270.8 20.8h8.4v8.4h-8.4zM280.8 0.8h8.4v8.4h-8.4zM280.8 10.8h8.4v8.4h-8.4zM280.8 20.8h8.4v8.4h-8.4zM290.8 0.8h8.4v8.4h-8.4zM290.8 10.8h8.4v8.4h-8.4zM290.8 20.8h8.4v8.4h-8.4zM300.8 0.8h8.4v8.4h-8.4zM300.8 10.8h8.4v8.4h-8.4z"/></svg><strong>92</strong></li>
+          <li class="mine"><span>VYPR</span><svg viewBox="0 0 400 30" aria-hidden="true"><path d="M0.8 0.8h8.4v8.4h-8.4zM0.8 10.8h8.4v8.4h-8.4zM0.8 20.8h8.4v8.4h-8.4zM10.8 0.8h8.4v8.4h-8.4zM10.8 10.8h8.4v8.4h-8.4zM10.8 20.8h8.4v8.4h-8.4zM20.8 0.8h8.4v8.4h-8.4zM20.8 10.8h8.4v8.4h-8.4zM20.8 20.8h8.4v8.4h-8.4zM30.8 0.8h8.4v8.4h-8.4zM30.8 10.8h8.4v8.4h-8.4zM30.8 20.8h8.4v8.4h-8.4zM40.8 0.8h8.4v8.4h-8.4zM40.8 10.8h8.4v8.4h-8.4zM40.8 20.8h8.4v8.4h-8.4zM50.8 0.8h8.4v8.4h-8.4zM50.8 10.8h8.4v8.4h-8.4zM50.8 20.8h8.4v8.4h-8.4zM60.8 0.8h8.4v8.4h-8.4zM60.8 10.8h8.4v8.4h-8.4zM60.8 20.8h8.4v8.4h-8.4zM70.8 0.8h8.4v8.4h-8.4zM70.8 10.8h8.4v8.4h-8.4zM70.8 20.8h8.4v8.4h-8.4zM80.8 0.8h8.4v8.4h-8.4zM80.8 10.8h8.4v8.4h-8.4zM80.8 20.8h8.4v8.4h-8.4zM90.8 0.8h8.4v8.4h-8.4zM90.8 10.8h8.4v8.4h-8.4zM90.8 20.8h8.4v8.4h-8.4zM100.8 0.8h8.4v8.4h-8.4zM100.8 10.8h8.4v8.4h-8.4zM100.8 20.8h8.4v8.4h-8.4zM110.8 0.8h8.4v8.4h-8.4zM110.8 10.8h8.4v8.4h-8.4zM110.8 20.8h8.4v8.4h-8.4zM120.8 0.8h8.4v8.4h-8.4zM120.8 10.8h8.4v8.4h-8.4zM120.8 20.8h8.4v8.4h-8.4zM130.8 0.8h8.4v8.4h-8.4zM130.8 10.8h8.4v8.4h-8.4zM130.8 20.8h8.4v8.4h-8.4zM140.8 0.8h8.4v8.4h-8.4zM140.8 10.8h8.4v8.4h-8.4zM140.8 20.8h8.4v8.4h-8.4zM150.8 0.8h8.4v8.4h-8.4zM150.8 10.8h8.4v8.4h-8.4zM150.8 20.8h8.4v8.4h-8.4zM160.8 0.8h8.4v8.4h-8.4zM160.8 10.8h8.4v8.4h-8.4zM160.8 20.8h8.4v8.4h-8.4zM170.8 0.8h8.4v8.4h-8.4zM170.8 10.8h8.4v8.4h-8.4zM170.8 20.8h8.4v8.4h-8.4zM180.8 0.8h8.4v8.4h-8.4zM180.8 10.8h8.4v8.4h-8.4zM180.8 20.8h8.4v8.4h-8.4z"/></svg><strong>57</strong></li>
+        </ul>
+        <p class="unit">Tokens for the same text, for every 100 that <span class="whole">GPT-5</span> needs.</p>
+      </div>
+      <div class="next">
+        <p class="claim dots">Coming soon</p>
+        <p>The finished VYPR tokenizers, each with its own paper.</p>
+      </div>
+    </section>
+
+    <section id="soon" aria-labelledby="soon-title">
+      <h2 id="soon-title" class="censored"><span class="sr-only">A project I can’t name yet</span></h2>
+      <p class="oversize">
+        <span class="sr-only">Coming soon</span>
+        <svg class="wordmark dots" viewBox="0 0 1000 171" aria-hidden="true" focusable="false"><text x="-6.7" y="136.3" font-size="183.1" textLength="1014.8" lengthAdjust="spacingAndGlyphs">Coming soo<tspan letter-spacing="0">n</tspan></text></svg>
+      </p>
+      <p class="claim">Light as a butterfly. <br>Stings like a bee.</p>
+    </section>
+
+    <section id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title">Research updates</h2>
+      <ol>
+        <li>
+          <time datetime="2026-12-22">22 December 2026</time>
+          <div>
+            <h3>42.52% fewer tokens</h3>
+            <p>A new VYPR against <span class="whole">GPT-5’s</span> tokenizer. A week earlier, my best was 24.72%. <a href="#data">See the data</a></p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <div>
+            <h3>2.75× the speed</h3>
+            <p>VYPR read 459.90&nbsp;MB/s on one CPU thread. The fastest other tool reached 167.25&nbsp;MB/s.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <div class="contact-head">
+        <h2>Questions about my work? <br>Write to me.</h2>
+        <ul>
+          <li><a href="https://github.com/usernotfinded" rel="me">GitHub</a></li>
+          <li><a href="https://x.com/_N3itan_" rel="me">X</a></li>
+        </ul>
+      </div>
+      <a class="mail" href="mailto:n3itanz@gmail.com" aria-label="n3itanz@gmail.com">
+        <svg class="wordmark one-line" viewBox="0 0 1000 118" aria-hidden="true" focusable="false"><text x="-6.5" y="94" font-size="128" textLength="1012.7" lengthAdjust="spacingAndGlyphs">n3itanz@gmail.co<tspan letter-spacing="0">m</tspan></text></svg>
+        <svg class="wordmark two-lines" viewBox="0 0 1000 462" aria-hidden="true" focusable="false">
+          <text x="-12.6" y="180" font-size="247" textLength="946.3" lengthAdjust="spacingAndGlyphs">n3itanz<tspan letter-spacing="0">@</tspan></text>
+          <text x="-7.1" y="415" font-size="247" textLength="1019.1" lengthAdjust="spacingAndGlyphs">gmail.co<tspan letter-spacing="0">m</tspan></text>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <footer id="data">
+    <div class="method">
+      <h2>Full data and method</h2>
+      <p>I tested VYPR on one Apple M4 CPU thread, with seven languages, source code, JSON and Markdown. Fewer tokens mean shorter sequences. Higher MB/s means faster encoding. The word examples illustrate how text can split into pieces.</p>
+      <details>
+        <summary>Both versions, side by side</summary>
+        <p>I tested the compact version on 22 December 2026 and the fast version on 15 December 2026, on the same documents and the same machine. Both recreated every document byte for byte.</p>
+        <p>VYPR Small has 100,000 vocabulary entries and VYPR Large has 200,000. The compact figures are for VYPR Large.</p>
+        <table role="table" id="overall-results" class="stack">
+            <caption>Main sample of 37,417 documents. First-pass encoding speed is the median after warmup on one Apple M4 CPU thread. The fixed reference is o200k_base via fastokens.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Tokenizer</th><th role="columnheader" scope="col" class="num">Tokens</th><th role="columnheader" scope="col" class="num">Fewer vs o200k_base</th><th role="columnheader" scope="col" class="num">First pass</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, compact</th><td role="cell" class="num" data-label="Tokens">939,865</td><td role="cell" class="num" data-label="Fewer vs o200k_base">42.52%</td><td role="cell" class="num" data-label="First pass">24.73&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num" data-label="Tokens">1,335,348</td><td role="cell" class="num" data-label="Fewer vs o200k_base">18.34%</td><td role="cell" class="num" data-label="First pass">459.90&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num" data-label="Tokens">1,230,956</td><td role="cell" class="num" data-label="Fewer vs o200k_base">24.72%</td><td role="cell" class="num" data-label="First pass">430.21&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num" data-label="Tokens">1,635,184</td><td role="cell" class="num" data-label="Fewer vs o200k_base">Reference</td><td role="cell" class="num" data-label="First pass">162.93&nbsp;MB/s</td></tr>
+            </tbody>
+          </table>
+        <p>The percentages use the exact token count for o200k_base as the reference. Its speed was measured with fastokens 0.3.7 on 15 December. On 22 December it reached 171.40&nbsp;MB/s.</p>
+      </details>
+      <details>
+        <summary>Token counts by language and format</summary>
+        <p>The token chart shows the compact VYPR Large, with o200k_base via fastokens as a fixed reference.</p>
+        <h3>Compact version</h3>
+        <p>The reduction ranged from 11.56% for German to 83.00% for JSON.</p>
+        <p>JSON and code save the most. Across the seven languages alone, it used 28.68% fewer tokens.</p>
+        <table role="table" id="compact-counts" class="stack">
+            <caption>Main sample. All is the sum of ten groups. Each percentage shows how many fewer tokens VYPR used than o200k_base on the same text.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Group</th><th role="columnheader" scope="col" class="num">Documents</th><th role="columnheader" scope="col" class="num">o200k_base</th><th role="columnheader" scope="col" class="num">VYPR Large</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Italian</th><td role="cell" class="num" data-label="Documents">611<small>104,594 bytes</small></td><td role="cell" class="num" data-label="o200k_base">25,097</td><td role="cell" class="num" data-label="VYPR Large">19,154<small>23.68% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">English</th><td role="cell" class="num" data-label="Documents">9,506<small>782,216 bytes</small></td><td role="cell" class="num" data-label="o200k_base">174,294</td><td role="cell" class="num" data-label="VYPR Large">130,310<small>25.24% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Chinese</th><td role="cell" class="num" data-label="Documents">3,997<small>442,125 bytes</small></td><td role="cell" class="num" data-label="o200k_base">146,999</td><td role="cell" class="num" data-label="VYPR Large">92,051<small>37.38% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Japanese</th><td role="cell" class="num" data-label="Documents">7,028<small>799,810 bytes</small></td><td role="cell" class="num" data-label="o200k_base">223,302</td><td role="cell" class="num" data-label="VYPR Large">131,450<small>41.13% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Korean</th><td role="cell" class="num" data-label="Documents">4,381<small>491,669 bytes</small></td><td role="cell" class="num" data-label="o200k_base">131,726</td><td role="cell" class="num" data-label="VYPR Large">82,299<small>37.52% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">German</th><td role="cell" class="num" data-label="Documents">6,935<small>799,899 bytes</small></td><td role="cell" class="num" data-label="o200k_base">190,752</td><td role="cell" class="num" data-label="VYPR Large">168,702<small>11.56% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Spanish</th><td role="cell" class="num" data-label="Documents">4,739<small>799,727 bytes</small></td><td role="cell" class="num" data-label="o200k_base">181,151</td><td role="cell" class="num" data-label="VYPR Large">141,535<small>21.87% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Code</th><td role="cell" class="num" data-label="Documents">116<small>757,293 bytes</small></td><td role="cell" class="num" data-label="o200k_base">157,911</td><td role="cell" class="num" data-label="VYPR Large">72,331<small>54.20% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">JSON</th><td role="cell" class="num" data-label="Documents">54<small>786,947 bytes</small></td><td role="cell" class="num" data-label="o200k_base">303,448</td><td role="cell" class="num" data-label="VYPR Large">51,591<small>83.00% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Markdown</th><td role="cell" class="num" data-label="Documents">50<small>417,906 bytes</small></td><td role="cell" class="num" data-label="o200k_base">100,504</td><td role="cell" class="num" data-label="VYPR Large">50,442<small>49.81% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">All</th><td role="cell" class="num" data-label="Documents">37,417<small>6,182,186 bytes</small></td><td role="cell" class="num" data-label="o200k_base">1,635,184</td><td role="cell" class="num" data-label="VYPR Large">939,865<small>42.52% fewer</small></td></tr>
+            </tbody>
+          </table>
+        <h3>Fast version</h3>
+        <p>With VYPR Small, the reduction ranged from 3.78% for German to 31.16% for JSON. With VYPR Large, it ranged from 12.35% for German to 35.30% for Japanese.</p>
+        <table role="table" id="piece-counts" class="stack">
+            <caption>Main sample. All is the sum of ten groups. Each percentage shows how many fewer tokens VYPR used than o200k_base on the same text.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Group</th><th role="columnheader" scope="col" class="num">Documents</th><th role="columnheader" scope="col" class="num">o200k_base</th><th role="columnheader" scope="col" class="num">VYPR Small</th><th role="columnheader" scope="col" class="num">VYPR Large</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Italian</th><td role="cell" class="num" data-label="Documents">611<small>104,594 bytes</small></td><td role="cell" class="num" data-label="o200k_base">25,097</td><td role="cell" class="num" data-label="VYPR Small">20,906<small>16.70% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">18,921<small>24.61% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">English</th><td role="cell" class="num" data-label="Documents">9,506<small>782,216 bytes</small></td><td role="cell" class="num" data-label="o200k_base">174,294</td><td role="cell" class="num" data-label="VYPR Small">163,683<small>6.09% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">150,096<small>13.88% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Chinese</th><td role="cell" class="num" data-label="Documents">3,997<small>442,125 bytes</small></td><td role="cell" class="num" data-label="o200k_base">146,999</td><td role="cell" class="num" data-label="VYPR Small">111,672<small>24.03% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">104,378<small>28.99% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Japanese</th><td role="cell" class="num" data-label="Documents">7,028<small>799,810 bytes</small></td><td role="cell" class="num" data-label="o200k_base">223,302</td><td role="cell" class="num" data-label="VYPR Small">155,833<small>30.21% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">144,470<small>35.30% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Korean</th><td role="cell" class="num" data-label="Documents">4,381<small>491,669 bytes</small></td><td role="cell" class="num" data-label="o200k_base">131,726</td><td role="cell" class="num" data-label="VYPR Small">106,005<small>19.53% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">98,225<small>25.43% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">German</th><td role="cell" class="num" data-label="Documents">6,935<small>799,899 bytes</small></td><td role="cell" class="num" data-label="o200k_base">190,752</td><td role="cell" class="num" data-label="VYPR Small">183,542<small>3.78% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">167,194<small>12.35% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Spanish</th><td role="cell" class="num" data-label="Documents">4,739<small>799,727 bytes</small></td><td role="cell" class="num" data-label="o200k_base">181,151</td><td role="cell" class="num" data-label="VYPR Small">163,828<small>9.56% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">148,910<small>17.80% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Code</th><td role="cell" class="num" data-label="Documents">116<small>757,293 bytes</small></td><td role="cell" class="num" data-label="o200k_base">157,911</td><td role="cell" class="num" data-label="VYPR Small">133,078<small>15.73% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">120,718<small>23.55% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">JSON</th><td role="cell" class="num" data-label="Documents">54<small>786,947 bytes</small></td><td role="cell" class="num" data-label="o200k_base">303,448</td><td role="cell" class="num" data-label="VYPR Small">208,904<small>31.16% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">199,130<small>34.38% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Markdown</th><td role="cell" class="num" data-label="Documents">50<small>417,906 bytes</small></td><td role="cell" class="num" data-label="o200k_base">100,504</td><td role="cell" class="num" data-label="VYPR Small">87,897<small>12.54% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">78,914<small>21.48% fewer</small></td></tr>
+              <tr role="row"><th role="rowheader" scope="row">All</th><td role="cell" class="num" data-label="Documents">37,417<small>6,182,186 bytes</small></td><td role="cell" class="num" data-label="o200k_base">1,635,184</td><td role="cell" class="num" data-label="VYPR Small">1,335,348<small>18.34% fewer</small></td><td role="cell" class="num" data-label="VYPR Large">1,230,956<small>24.72% fewer</small></td></tr>
+            </tbody>
+          </table>
+      </details>
+      <details>
+        <summary>Token counts for other tools</summary>
+        <p>These totals count tokens on the same 37,417 documents. The five product files differ in vocabulary size and training data.</p>
+        <table role="table" id="counts-products">
+            <caption>Main sample. Token counts for both VYPR sizes and five product files. The products differ in vocabulary size and training data.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Tokenizer</th><th role="columnheader" scope="col" class="num">Tokens</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, compact</th><td role="cell" class="num">939,865</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num">1,335,348</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num">1,230,956</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Command A+</th><td role="cell" class="num">1,510,424</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Gemma (Xenova file)</th><td role="cell" class="num">1,703,076</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Llama 3 (Xenova file)</th><td role="cell" class="num">1,688,792</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">cl100k_base</th><td role="cell" class="num">1,949,721</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num">1,635,184</td></tr>
+            </tbody>
+          </table>
+        <p>Each VYPR size was also compared with four matching byte pair encoding (BPE) controls. Each control counts only at its own vocabulary size.</p>
+        <table role="table" id="counts-100k">
+            <caption>Main sample. Token counts for VYPR Small and the four 100k BPE controls.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Tokenizer</th><th role="columnheader" scope="col" class="num">Tokens</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num">1,335,348</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k GPT-style BPE, CNF parse</th><td role="cell" class="num">1,664,347</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k GPT-style BPE, original</th><td role="cell" class="num">1,681,134</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k whitespace BPE, CNF parse</th><td role="cell" class="num">1,572,056</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k whitespace BPE, original</th><td role="cell" class="num">1,605,173</td></tr>
+            </tbody>
+          </table>
+        <table role="table" id="counts-200k">
+            <caption>Main sample. Token counts for VYPR Large and the four 200k BPE controls.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Tokenizer</th><th role="columnheader" scope="col" class="num">Tokens</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, compact</th><td role="cell" class="num">939,865</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num">1,230,956</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k GPT-style BPE, CNF parse</th><td role="cell" class="num">1,571,475</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k GPT-style BPE, original</th><td role="cell" class="num">1,586,032</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k whitespace BPE, CNF parse</th><td role="cell" class="num">1,454,317</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k whitespace BPE, original</th><td role="cell" class="num">1,487,008</td></tr>
+            </tbody>
+          </table>
+      </details>
+      <details>
+        <summary>Speed by language and format</summary>
+        <p>The speed chart shows the fast VYPR Small. Both sizes were faster overall and in all seven languages. Other encoders were faster on code and JSON. The runs overlapped on Markdown, so the result was inconclusive.</p>
+        <p>The compact version was slower than the other tools in every group.</p>
+        <p>The chart uses the median first pass after warmup, next to the fastest other tool in each group. That competitor can change by group and size, and the chart uses the faster one. Across the whole sample, cl100k_base via fastokens had the highest competing median at 167.25&nbsp;MB/s. The fixed reference for token counts, o200k_base via fastokens, reached 162.93&nbsp;MB/s.</p>
+        <p>Each configuration ran seven times. “Faster” means VYPR’s slowest run reached or exceeded every eligible competitor’s fastest run. “Slower” means another encoder’s slowest run exceeded VYPR’s fastest run. Otherwise the ranges overlap and the result is inconclusive, even when the medians differ.</p>
+        <h3>Fast version, VYPR Small</h3>
+        <table role="table" id="speed-small" class="stack">
+            <caption>VYPR Small. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Group</th><th role="columnheader" scope="col" class="num">VYPR Small</th><th role="columnheader" scope="col" class="num">Fastest other median</th><th role="columnheader" scope="col" class="num">Result</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Full sample</th><td role="cell" class="num" data-label="VYPR Small">459.90&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">167.25&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Italian</th><td role="cell" class="num" data-label="VYPR Small">482.65&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">196.01&nbsp;MB/s<small>Peer, 100k GPT-style BPE via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">English</th><td role="cell" class="num" data-label="VYPR Small">391.77&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">282.38&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Chinese</th><td role="cell" class="num" data-label="VYPR Small">421.37&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">161.14&nbsp;MB/s<small>Peer, 100k GPT-style BPE via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Japanese</th><td role="cell" class="num" data-label="VYPR Small">493.42&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">153.28&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Korean</th><td role="cell" class="num" data-label="VYPR Small">464.50&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">84.89&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">German</th><td role="cell" class="num" data-label="VYPR Small">399.92&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">100.17&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Spanish</th><td role="cell" class="num" data-label="VYPR Small">454.39&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">150.41&nbsp;MB/s<small>Peer, o200k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Code</th><td role="cell" class="num" data-label="VYPR Small">456.67&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">537.88&nbsp;MB/s<small>Peer, o200k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">slower</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">JSON</th><td role="cell" class="num" data-label="VYPR Small">860.40&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">1,004.88&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">slower</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Markdown</th><td role="cell" class="num" data-label="VYPR Small">414.49&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">464.49&nbsp;MB/s<small>Peer, o200k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">inconclusive</td></tr>
+            </tbody>
+          </table>
+        <h3>Fast version, VYPR Large</h3>
+        <table role="table" id="speed-large" class="stack">
+            <caption>VYPR Large. Median first-pass encoding speed in decimal MB/s. Each row shows the eligible competitor with the highest median in that group. Overall speed uses total bytes divided by elapsed time.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Group</th><th role="columnheader" scope="col" class="num">VYPR Large</th><th role="columnheader" scope="col" class="num">Fastest other median</th><th role="columnheader" scope="col" class="num">Result</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Full sample</th><td role="cell" class="num" data-label="VYPR Large">430.21&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">167.25&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Italian</th><td role="cell" class="num" data-label="VYPR Large">448.34&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">194.05&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">English</th><td role="cell" class="num" data-label="VYPR Large">357.56&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">282.38&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Chinese</th><td role="cell" class="num" data-label="VYPR Large">392.67&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">159.40&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Japanese</th><td role="cell" class="num" data-label="VYPR Large">469.60&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">153.28&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Korean</th><td role="cell" class="num" data-label="VYPR Large">432.43&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">84.89&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">German</th><td role="cell" class="num" data-label="VYPR Large">375.20&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">100.17&nbsp;MB/s<small>Peer, cl100k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Spanish</th><td role="cell" class="num" data-label="VYPR Large">434.25&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">150.41&nbsp;MB/s<small>Peer, o200k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">faster</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Code</th><td role="cell" class="num" data-label="VYPR Large">394.59&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">537.88&nbsp;MB/s<small>Peer, o200k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">slower</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">JSON</th><td role="cell" class="num" data-label="VYPR Large">835.29&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">1,004.88&nbsp;MB/s<small>Peer, cl100k_base via Rust tiktoken</small></td><td role="cell" class="num" data-label="Result">slower</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Markdown</th><td role="cell" class="num" data-label="VYPR Large">380.36&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest other median">464.49&nbsp;MB/s<small>Peer, o200k_base via fastokens</small></td><td role="cell" class="num" data-label="Result">inconclusive</td></tr>
+            </tbody>
+          </table>
+        <h3>Speed across all seven runs</h3>
+        <table role="table" id="speed-runs" class="stack">
+            <caption>First pass on the main sample, in decimal MB/s. The minimum, median and maximum cover seven runs per configuration.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Encoder</th><th role="columnheader" scope="col" class="num">Slowest</th><th role="columnheader" scope="col" class="num">Median</th><th role="columnheader" scope="col" class="num">Fastest</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, compact</th><td role="cell" class="num" data-label="Slowest">21.02&nbsp;MB/s</td><td role="cell" class="num" data-label="Median">24.73&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest">25.84&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num" data-label="Slowest">451.07&nbsp;MB/s</td><td role="cell" class="num" data-label="Median">459.90&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest">470.56&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num" data-label="Slowest">424.26&nbsp;MB/s</td><td role="cell" class="num" data-label="Median">430.21&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest">458.47&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num" data-label="Slowest">88.85&nbsp;MB/s</td><td role="cell" class="num" data-label="Median">162.93&nbsp;MB/s</td><td role="cell" class="num" data-label="Fastest">169.55&nbsp;MB/s</td></tr>
+            </tbody>
+          </table>
+      </details>
+      <details>
+        <summary>Repeat, decode, load time and memory</summary>
+        <p>On a second pass over the same text, the fast version encoded 474.27&nbsp;MB/s with VYPR Small and 435.32&nbsp;MB/s with VYPR Large. The fixed reference encoded 283.75&nbsp;MB/s. Only the first pass determines the speed results above.</p>
+        <p>Loading was timed separately. Peak memory covers the whole process, including inputs and outputs. Both tables are from 15 December and cover the fast version.</p>
+        <table role="table" id="speed-repeat" class="stack">
+            <caption>Main sample. Median speeds in decimal MB/s for encoding the same text again and decoding the tokens back to text.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Encoder</th><th role="columnheader" scope="col" class="num">Repeat</th><th role="columnheader" scope="col" class="num">Decode</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num" data-label="Repeat">474.27&nbsp;MB/s</td><td role="cell" class="num" data-label="Decode">461.72&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num" data-label="Repeat">435.32&nbsp;MB/s</td><td role="cell" class="num" data-label="Decode">433.90&nbsp;MB/s</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num" data-label="Repeat">283.75&nbsp;MB/s</td><td role="cell" class="num" data-label="Decode">112.10&nbsp;MB/s</td></tr>
+            </tbody>
+          </table>
+        <table role="table" id="load-memory" class="stack">
+            <caption>Load time in milliseconds and peak process memory in MiB, including inputs and outputs.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Encoder</th><th role="columnheader" scope="col" class="num">Load</th><th role="columnheader" scope="col" class="num">Peak memory</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num" data-label="Load">271.63&nbsp;ms</td><td role="cell" class="num" data-label="Peak memory">134.80&nbsp;MiB</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num" data-label="Load">552.31&nbsp;ms</td><td role="cell" class="num" data-label="Peak memory">141.39&nbsp;MiB</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num" data-label="Load">461.69&nbsp;ms</td><td role="cell" class="num" data-label="Peak memory">305.00&nbsp;MiB</td></tr>
+            </tbody>
+          </table>
+      </details>
+      <details>
+        <summary>How I ran the tests</summary>
+        <p>How each version works will be in its paper.</p>
+        <p>Comparisons on development data influenced which versions I selected. Five aggregate token counts from other tokenizers informed the training of the fast version. A shorter sequence alone cannot establish lower model costs, faster generation or better answers.</p>
+        <p>The main sample contained 37,417 documents and 6,182,186 bytes. The separate development sample contained 40,801 documents in six groups. Every version and size reconstructed all 78,218 documents byte for byte.</p>
+        <p>I ran each configuration seven times on one native Rust thread on an Apple M4 with 16&nbsp;GiB of memory. Each fresh process warmed up on the separate sample. I timed the first pass, a repeat pass and decoding. Dividing the original bytes by elapsed seconds and then by 1,000,000 gives decimal MB/s.</p>
+        <p>On 15 December, the two linked executables used the same timing code. The versions were Rust tiktoken 5.9.2 and fastokens 0.3.7. Each size of the fast version faced 20 eligible implementations with nine distinct count references. Five references were product files and four were BPE controls matched by vocabulary size. Different implementations can produce the same number of tokens at different speeds.</p>
+        <p>On 22 December, I compared the compact version with cl100k_base and o200k_base, each through fastokens and Rust tiktoken, and with a BPE control of the same vocabulary size.</p>
+        <h3>Separate sample counts</h3>
+        <p>The separate sample was used for warmup. Its token counts are listed alongside the main sample for comparison. All reported speeds are for the main sample.</p>
+        <table role="table" id="counts-separate" class="stack">
+            <caption>Total tokens per sample. The main sample has 37,417 documents in ten groups. The separate development sample has 40,801 documents in six groups.</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Tokenizer</th><th role="columnheader" scope="col" class="num">Main sample</th><th role="columnheader" scope="col" class="num">Separate sample</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, compact</th><td role="cell" class="num" data-label="Main sample">939,865</td><td role="cell" class="num" data-label="Separate sample">2,650,878</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Small, fast</th><td role="cell" class="num" data-label="Main sample">1,335,348</td><td role="cell" class="num" data-label="Separate sample">3,368,680</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">VYPR Large, fast</th><td role="cell" class="num" data-label="Main sample">1,230,956</td><td role="cell" class="num" data-label="Separate sample">3,025,701</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Command A+</th><td role="cell" class="num" data-label="Main sample">1,510,424</td><td role="cell" class="num" data-label="Separate sample">4,475,055</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Gemma (Xenova file)</th><td role="cell" class="num" data-label="Main sample">1,703,076</td><td role="cell" class="num" data-label="Separate sample">5,017,813</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Llama 3 (Xenova file)</th><td role="cell" class="num" data-label="Main sample">1,688,792</td><td role="cell" class="num" data-label="Separate sample">4,784,964</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">cl100k_base</th><td role="cell" class="num" data-label="Main sample">1,949,721</td><td role="cell" class="num" data-label="Separate sample">5,184,464</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">o200k_base via fastokens</th><td role="cell" class="num" data-label="Main sample">1,635,184</td><td role="cell" class="num" data-label="Separate sample">4,704,053</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k GPT-style BPE, CNF parse</th><td role="cell" class="num" data-label="Main sample">1,664,347</td><td role="cell" class="num" data-label="Separate sample">4,400,480</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k GPT-style BPE, original</th><td role="cell" class="num" data-label="Main sample">1,681,134</td><td role="cell" class="num" data-label="Separate sample">4,560,092</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k whitespace BPE, CNF parse</th><td role="cell" class="num" data-label="Main sample">1,572,056</td><td role="cell" class="num" data-label="Separate sample">3,840,899</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">100k whitespace BPE, original</th><td role="cell" class="num" data-label="Main sample">1,605,173</td><td role="cell" class="num" data-label="Separate sample">3,864,796</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k GPT-style BPE, CNF parse</th><td role="cell" class="num" data-label="Main sample">1,571,475</td><td role="cell" class="num" data-label="Separate sample">4,243,283</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k GPT-style BPE, original</th><td role="cell" class="num" data-label="Main sample">1,586,032</td><td role="cell" class="num" data-label="Separate sample">4,397,363</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k whitespace BPE, CNF parse</th><td role="cell" class="num" data-label="Main sample">1,454,317</td><td role="cell" class="num" data-label="Separate sample">3,597,638</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">200k whitespace BPE, original</th><td role="cell" class="num" data-label="Main sample">1,487,008</td><td role="cell" class="num" data-label="Separate sample">3,616,671</td></tr>
+            </tbody>
+          </table>
+      </details>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <ol>
+        <li id="note-1">“The most powerful tokenizer on the planet” is my goal, not a result. VYPR is experimental and these are my own tests, on development data. Independent evaluation and language-model quality tests are pending. Fewer tokens alone don’t prove lower costs, faster generation or better answers.</li>
+        <li id="note-2">The token counts and the speeds come from two different tokenizers. Neither has both strengths yet. Research to combine the two is under way. The token counts are from the compact version of 22 December 2026, VYPR Large, on 37,417 documents: 939,865 tokens against 1,635,184. JSON and code save the most. On the seven languages alone it used 28.68% fewer. It isn’t fast yet: 24.73&nbsp;MB/s, slower than the other tools in every group. It works differently from a standard tokenizer, so the comparison isn’t strictly like for like. Its paper will explain how. GPT-5 and GPT-4 stand for o200k_base and cl100k_base, the tokenizers that OpenAI’s <a href="https://github.com/openai/tiktoken/blob/main/tiktoken/model.py">tiktoken</a> assigns to them.</li>
+        <li id="note-3">The speeds are from the fast version of 15 December 2026, VYPR Small. It’s a different tokenizer from the one in note 2, tested on the same documents and one Apple M4 CPU thread. It used 18.34% fewer tokens than o200k_base. The fastest other tool overall was cl100k_base via fastokens, at 167.25&nbsp;MB/s. VYPR was faster in all seven languages. On code and JSON other tools were faster, and on Markdown the result was inconclusive. A page counts as 2,000 bytes of text.</li>
+      </ol>
+    </div>
+    <div class="foot">
+      <span id="updated"></span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
